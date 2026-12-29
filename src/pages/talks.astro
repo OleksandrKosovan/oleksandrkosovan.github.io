@@ -1,26 +1,10 @@
 ---
-import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Arrow from '../components/Arrow.astro';
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
-import data from '../data/talks.json';
-
-interface Talk {
-  date: string;
-  title: string;
-  event: string;
-  links: { label: string; url: string }[];
-  /** `position` sets the crop. With `background` the image is shown whole, on that color. */
-  photo?: { file: string; alt: string; position?: string; background?: string };
-}
-const talks: Talk[] = data;
-const images = import.meta.glob<{ default: ImageMetadata }>('../assets/talks/*', { eager: true });
-const image = (file: string) => {
-  const found = images[`../assets/talks/${file}`];
-  if (!found) throw new Error(`No image ${file} in src/assets/talks`);
-  return found.default;
-};
+import { talkImage } from '../lib/images';
+import { talks } from '../lib/talks';
 ---
 <Base
   title="Talks – Oleksandr Kosovan"
@@ -37,7 +21,7 @@ const image = (file: string) => {
         <article>
           {t.photo ? (
             <div class:list={['visual', 'visual--photo', t.photo.background && 'visual--whole']} style={t.photo.background && `background: ${t.photo.background}`}>
-              <Image src={image(t.photo.file)} alt={t.photo.alt} widths={[400, 700, 1050]} sizes="(max-width: 760px) 100vw, 360px" style={t.photo.position && `object-position: ${t.photo.position}`} />
+              <Image src={talkImage(t.photo.file)} alt={t.photo.alt} widths={[400, 700, 1050]} sizes="(max-width: 760px) 100vw, 360px" style={t.photo.position && `object-position: ${t.photo.position}`} />
             </div>
           ) : (
             <div class="visual"><Icon name="mic" /><span>Photo or visual · min 300×200</span></div>

@@ -24,6 +24,7 @@ npm run dev      # http://localhost:4321, updates as you edit
 | Publications | `src/data/papers.bib` (Research page, a page for every paper with its abstract, links and BibTeX, `llms.txt`, `llms-full.txt`) |
 | Full paper page: summary, findings, method (now only `rwfork`); extra links and a section on a paper page (`paperExtras`) | `src/data/paper-pages.ts` |
 | Talks | `src/data/talks.json`; photos go in `src/assets/talks/` and are named in `photo` (`position` sets the crop; `background` shows the image whole on that color, for banners) |
+| Latest publication and talk on the home page | nothing to edit: the first entries of `papers.bib` and `talks.json` |
 | Experience and academic service | `src/data/experience.json` |
 | Courses and students | `src/data/teaching.ts` |
 | Press coverage and videos | `src/data/press.ts`; awards are in `src/pages/press.astro` |

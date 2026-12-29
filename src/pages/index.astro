@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import Arrow from '../components/Arrow.astro';
 import Icon from '../components/Icon.astro';
+import Latest from '../components/Latest.astro';
 import Base from '../layouts/Base.astro';
 import type { IconName } from '../data/icons';
 import { interests, profiles, site } from '../site';
@@ -44,6 +45,8 @@ const interestIcons: IconName[] = ['nlp', 'propaganda', 'agents', 'dualuse', 'ec
       <h2>Scientific interests</h2>
       <ul>{interests.map((name, i) => <li><Icon name={interestIcons[i]} />{name}</li>)}</ul>
     </section>
+
+    <Latest />
   </main>
 </Base>
 
