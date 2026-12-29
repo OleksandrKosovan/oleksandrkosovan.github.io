@@ -124,6 +124,11 @@
   {
     "date": "March 25, 2025",
     "title": "Moderator of panel discussion on National LLMs for Data Science Masters",
+    "photo": {
+      "file": "national-llms-panel.png",
+      "alt": "Oleksandr Kosovan, on the left, moderating a panel of three speakers in front of a slide about a national LLM",
+      "position": "25% 50%"
+    },
     "event": "Faculty of Applied Sciences, UCU",
     "links": [
       {
@@ -139,6 +144,11 @@
   {
     "date": "March, 2025",
     "title": "Panel discussion: \"University and AI: challenge, opportunity or necessity?\"",
+    "photo": {
+      "file": "university-and-ai-panel.jpg",
+      "alt": "Five panelists seated on stage in a hall of Lviv Polytechnic National University",
+      "position": "50% 76%"
+    },
     "event": "Lviv Polytechnic National University",
     "links": [
       {
@@ -154,6 +164,11 @@
   {
     "date": "January 11, 2025",
     "title": "Artificial Intelligence in the World of Contemporary Art",
+    "photo": {
+      "file": "ai-and-contemporary-art.jpg",
+      "alt": "Oleksandr Kosovan speaking in front of a painting of bright flowers",
+      "position": "50% 0%"
+    },
     "event": "Shum Art Gallery",
     "links": [
       {
@@ -165,6 +180,11 @@
   {
     "date": "September 27, 2024",
     "title": "GenAI is NOT all you need",
+    "photo": {
+      "file": "genai-is-not-all-you-need.jpg",
+      "alt": "Oleksandr Kosovan speaking on stage with a tablet in hand, next to a slide titled \"Classic AI\"",
+      "position": "50% 24%"
+    },
     "event": "Lviv IT Arena",
     "links": [
       {

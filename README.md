@@ -23,7 +23,7 @@ npm run dev      # http://localhost:4321, updates as you edit
 | --- | --- |
 | Publications | `src/data/papers.bib` (Research page, BibTeX, `llms.txt`, `llms-full.txt`) |
 | Text of a paper page | `src/data/paper-pages.ts` |
-| Talks | `src/data/talks.json` |
+| Talks | `src/data/talks.json`; photos go in `src/assets/talks/` and are named in `photo` (`position` sets the crop) |
 | Experience and academic service | `src/data/experience.json` |
 | Courses and students | `src/data/teaching.ts` |
 | Press coverage and videos | `src/data/press.ts`; awards are in `src/pages/press.astro` |
