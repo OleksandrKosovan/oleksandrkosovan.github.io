@@ -49,6 +49,12 @@ export const mentoring: { year: string; students: { name: string; level: string;
           'Co-author of workshop paper (GLOW @ IJCAI-ECAI 2026). Paper: <em>"Reinforcement Learning for Computer-Use Agents with Autonomous Evaluation"</em> <a href="https://arxiv.org/abs/2606.24515" target="_blank">arxiv↗</a> <a href="https://glow-ijcai-2026.github.io/glow-ijcai-2026/" target="_blank">GLOW↗</a>',
         ],
       },
+      {
+        name: 'Radomyr Husiev',
+        level: 'Undergraduate',
+        badge: "Bachelor's Thesis",
+        work: ['Supervisor, guiding research design and execution. Co-supervised with Oleg Farenyuk. Thesis: <em>"Autonomous Ground Navigation and Dynamic Obstacle Avoidance for Husky Robot in Pedestrian Areas"</em>&nbsp;<a href="https://er.ucu.edu.ua/items/bb18889b-9494-4b47-83a0-01174bb13387" target="_blank" aria-label="Thesis">↗</a>'],
+      },
     ],
   },
   {
