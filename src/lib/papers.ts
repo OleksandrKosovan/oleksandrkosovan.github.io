@@ -1,5 +1,4 @@
 import raw from '../data/papers.bib?raw';
-import { paperPages } from '../data/paper-pages';
 import { site } from '../site';
 
 export interface Paper {
@@ -14,8 +13,8 @@ export interface Paper {
   links: { label: string; url: string }[];
   /** The entry without the x_ fields, exactly as written in papers.bib; empty for workshop versions */
   bibtex: string;
-  /** Path of the paper's own page, if it has one */
-  page?: string;
+  /** Path of the paper's own page */
+  page: string;
 }
 
 const ACCENTS: Record<string, string> = { "'": '\u0301', '`': '\u0300', '"': '\u0308', '^': '\u0302', '~': '\u0303', c: '\u0327', v: '\u030C' };
@@ -77,7 +76,7 @@ export const papers: Paper[] = parse(raw).map(({ type, key, fields, bibtex }) =>
         return { label: l.slice(0, at).trim(), url: l.slice(at + 2).trim() };
       }),
     bibtex: fields.x_workshop === 'true' ? '' : bibtex,
-    page: paperPages[key] ? `/publications/${key}-${fields.year}/` : undefined,
+    page: `/publications/${key}-${fields.year}/`,
   };
 });
 

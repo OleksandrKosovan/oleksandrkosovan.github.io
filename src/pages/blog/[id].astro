@@ -47,7 +47,7 @@ const posting = {
       {papers.length > 0 && (
         <section class="related">
           <h2>{papers.length === 1 ? 'Related paper' : 'Related papers'}</h2>
-          {papers.map((p) => <p><a href={p.page ?? p.links[0].url}>{p.title}</a>. {p.venue}, {p.year}.</p>)}
+          {papers.map((p) => <p><a href={p.page}>{p.title}</a>. {p.venue}, {p.year}.</p>)}
           {bibtex && <><BibTeX code={bibtex} /><button type="button" class="btn btn--sm" data-copy-bibtex>Copy BibTeX</button></>}
         </section>
       )}

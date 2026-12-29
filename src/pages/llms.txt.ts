@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
     `> ${site.bio}`,
     '## Publications',
     papers
-      .map((p) => `- [${p.title}](${p.page ? `${absolute(p.page)}index.md` : p.links[0].url}): ${p.authors.join(', ')}. ${p.venue}, ${p.year}. ${p.links.map((l) => `[${l.label}](${absolute(l.url)})`).join(', ')}`)
+      .map((p) => `- [${p.title}](${absolute(p.page)}index.md): ${p.authors.join(', ')}. ${p.venue}, ${p.year}. ${p.links.map((l) => `[${l.label}](${absolute(l.url)})`).join(', ')}`)
       .join('\n'),
     '## Pages',
     [...nav, { label: 'Blog', href: '/blog/' }].map((n) => `- [${n.label}](${absolute(n.href)})`).join('\n') +

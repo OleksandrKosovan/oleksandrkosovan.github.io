@@ -8,7 +8,7 @@ export function paperMarkdown(p: Paper, level = 1) {
   const links = page?.links ?? p.links;
   const out = [
     `${h} ${p.title}`,
-    `- Authors: ${p.authors.join(', ')}\n- Venue: ${p.venue}\n- Year: ${p.year}${p.fields.doi ? `\n- DOI: https://doi.org/${p.fields.doi}` : ''}${p.page ? `\n- Page: ${absolute(p.page)}` : ''}`,
+    `- Authors: ${p.authors.join(', ')}\n- Venue: ${p.venue}\n- Year: ${p.year}${p.fields.doi ? `\n- DOI: https://doi.org/${p.fields.doi}` : ''}\n- Page: ${absolute(p.page)}`,
     links.map((l) => `- [${l.label}](${absolute(l.url)})`).join('\n'),
   ];
   if (p.fields.x_abstract) out.push(`${h}# Abstract`, plain(p.fields.x_abstract));
