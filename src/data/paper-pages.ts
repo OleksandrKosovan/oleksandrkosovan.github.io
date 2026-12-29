@@ -74,6 +74,7 @@ export const paperPages: Record<string, PaperPage> = {
       { label: 'arXiv', url: 'https://arxiv.org/abs/2504.10663', icon: 'arxiv' },
       { label: 'Code', url: 'https://github.com/trokhymovych/RWFork', icon: 'code' },
       { label: 'Dataset', url: 'https://doi.org/10.5281/zenodo.15073728', icon: 'dataset' },
+      { label: 'Kaggle Dataset', url: 'https://www.kaggle.com/datasets/kosovanolexandr/rwfork-russian-wikipedia-fork-edits-dataset/data', icon: 'dataset' },
       { label: 'Poster', url: 'https://www.trokhymovych.com/assets/pdf/papers_posters/RWFork.pdf', icon: 'poster' },
       { label: 'Slides', url: 'https://www.trokhymovych.com/assets/pdf/papers_slides/RWFork.pdf', icon: 'slides' },
     ],
