@@ -40,6 +40,11 @@
   {
     "date": "March 2026",
     "title": "Academic Integrity and the Ethics of Scientific Research",
+    "photo": {
+      "file": "academic-integrity-module.png",
+      "alt": "Oleksandr Kosovan sitting in front of an audience and speaking",
+      "position": "50% 50%"
+    },
     "event": "Training module \"Academic Excellence: Traditions and Innovations in Scholarly Activity\", UCU",
     "links": [
       {
