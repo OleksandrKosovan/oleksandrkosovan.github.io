@@ -1,0 +1,12 @@
+---
+const { code } = Astro.props;
+---
+<pre class="bibtex" id="bibtex">{code}</pre>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-bibtex]').forEach((button) =>
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(document.getElementById('bibtex')!.textContent!);
+      button.textContent = 'Copied';
+    }),
+  );
+</script>

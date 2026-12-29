@@ -1,0 +1,71 @@
+---
+import Arrow from '../components/Arrow.astro';
+import ExperienceCard from '../components/ExperienceCard.astro';
+import Base from '../layouts/Base.astro';
+import data from '../data/experience.json';
+---
+<Base
+  title="Experience – Oleksandr Kosovan"
+  description="Industry and academic experience of Oleksandr Kosovan: AI and data science roles since 2017, Ukrainian Catholic University, PhD studies and service."
+  keywords={['experience', 'Ukrainian Catholic University', 'academic service']}
+>
+  <main class="page">
+    <div class="page-head">
+      <h1 class="page-title">Experience</h1>
+      <nav class="chips" aria-label="On this page"><a class="chip" href="#academic">Industry &amp; Academic</a><a class="chip" href="#service">Academic service</a></nav>
+    </div>
+
+    <section id="academic">
+      <div class="row heads"><h2 id="industry">Industry</h2><div></div><h2>Academic</h2></div>
+      <div class="timeline">
+        {data.timeline.map((r) => (
+          <div class="row">
+            <div class="col">{r.industry.map((c) => <ExperienceCard {...c} side="Industry" />)}</div>
+            <div class="year"><span>{r.year}</span></div>
+            <div class="col">{r.academic.map((c) => <ExperienceCard {...c} side="Academic" />)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="service">
+      <h2 class="section-title">Academic Service</h2>
+      <div class="ruled">
+        {data.service.map((s) => (
+          <div>
+            <h3 class="item-title">{s.title}</h3>
+            <div class="details">
+              {s.lines.map((l) => <Fragment>{l}<br /></Fragment>)}
+              <a class="item-link" href={s.link.url} target="_blank">{s.link.label}<Arrow /></a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .row { display: grid; grid-template-columns: 1fr 112px 1fr; align-items: center; padding-bottom: 40px; }
+  .heads { align-items: end; }
+  .heads h2 { font-size: 40px; line-height: 1.15; }
+  .heads h2:first-child { text-align: right; }
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--accent); }
+  .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .year { display: flex; justify-content: center; }
+  .year span { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #service { margin-top: 24px; }
+  #service .section-title { padding: 56px 0 24px; }
+  .details { color: var(--text-2); }
+  @media (max-width: 760px) {
+    .heads { display: none; }
+    .row { grid-template-columns: 1fr; gap: 16px; padding: 0 0 32px 24px; }
+    .year { order: -1; justify-content: flex-start; margin-left: -24px; }
+    .col:empty { display: none; }
+    .timeline::before { left: 8px; }
+    #service { margin-top: 0; }
+    #service .section-title { padding-top: 32px; }
+    .item-title { font-size: 19px; }
+  }
+</style>

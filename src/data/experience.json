@@ -1,0 +1,203 @@
+{
+  "timeline": [
+    {
+      "year": "2026",
+      "industry": [],
+      "academic": [
+        {
+          "period": "Oct 2026 – Present",
+          "ongoing": true,
+          "role": "PhD Student",
+          "org": "Kyiv National Economic University named after Vadym Hetman (KNEU)",
+          "text": "Pursuing a PhD in Economics. Dissertation defence planned at KNEU."
+        }
+      ]
+    },
+    {
+      "year": "2025",
+      "industry": [
+        {
+          "period": "Jan 2025 – Present",
+          "ongoing": true,
+          "role": "Principal AI Integration Expert",
+          "org": "VIZIBILITY",
+          "text": "Integrating AI into structured financial products."
+        }
+      ],
+      "academic": [
+        {
+          "period": "Oct 2025 – Present",
+          "ongoing": true,
+          "role": "Head of UGV Club",
+          "org": "Ukrainian Catholic University",
+          "text": "Leads the UGV (Unmanned Ground Vehicle) Club — autonomous ground vehicle R&amp;D team. Site: <a href=\"https://ucu-autonomous-ugv.github.io/\" target=\"_blank\">ucu-autonomous-ugv.github.io</a>"
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "industry": [],
+      "academic": [
+        {
+          "period": "Aug 2024 – Present",
+          "ongoing": true,
+          "role": "Lecturer & Researcher",
+          "org": "Ukrainian Catholic University",
+          "text": "Teach the course \"Artificial Intelligence\". Actively involved in research focusing on persuasive speech and influence on society."
+        }
+      ]
+    },
+    {
+      "year": "2022",
+      "industry": [
+        {
+          "period": "Aug 2022 – Dec 2024",
+          "ongoing": false,
+          "role": "Head of Data Science",
+          "org": "ExpoPlatform",
+          "text": "Leading an international data science team, driving both R&amp;D and legacy projects. Introduced LLM-powered AI solutions, strengthened analytics and recommendation systems, and ensured team resilience through crises. Skilled in AWS, Python, and advanced AI/ML applications."
+        }
+      ],
+      "academic": []
+    },
+    {
+      "year": "2021",
+      "industry": [
+        {
+          "period": "May 2021 – Dec 2022",
+          "ongoing": false,
+          "role": "ML Engineer",
+          "org": "Surprise.com",
+          "text": "Developed 10+ ML algorithms from scratch, built a full-stack analytics ecosystem (Segment, Redshift, Tableau, Mixpanel), and established the Data Analytics team. Acted as interim Data Engineer to secure data pipelines and AWS operations while leading team strategy."
+        }
+      ],
+      "academic": [
+        {
+          "period": "Aug 2021 – May 2026",
+          "ongoing": false,
+          "role": "PhD Student",
+          "org": "Ivan Franko National University of Lviv",
+          "text": "PhD studies in Economics. Left the programme in May 2026 without defence; continued at KNEU from October 2026, where the dissertation will be defended."
+        }
+      ]
+    },
+    {
+      "year": "2019",
+      "industry": [
+        {
+          "period": "Dec 2019 – Mar 2020",
+          "ongoing": false,
+          "role": "Teacher",
+          "org": "IT Education Academy",
+          "text": "Created and taught the “Data Science/Machine Learning Fundamentals” course. Guided multiple student cohorts to successfully complete their first ML projects using Tableau and MS Azure ML."
+        }
+      ],
+      "academic": []
+    },
+    {
+      "year": "2018",
+      "industry": [
+        {
+          "period": "Jul 2018 – May 2021",
+          "ongoing": false,
+          "role": "Data Scientist",
+          "org": "Newfire Global Partners",
+          "text": "Designed, deployed, and maintained ML models across FinTech, Healthcare, and HR domains. Actively contributed to strategic planning, reporting, and data-driven initiatives supporting client growth and innovation."
+        }
+      ],
+      "academic": []
+    },
+    {
+      "year": "2017",
+      "industry": [
+        {
+          "period": "Dec 2017 – Jun 2018",
+          "ongoing": false,
+          "role": "Trainee Data Scientist",
+          "org": "Ralabs Inc.",
+          "text": "Completed the LIST program in applied data science. Built a predictive model for Kickstarter project success, later presented at an international conference on the Information Economy."
+        }
+      ],
+      "academic": []
+    }
+  ],
+  "service": [
+    {
+      "title": "PC Member — Main Conference, 21st ICTERI",
+      "lines": [
+        "ICTERI 2026 | May 18 - Jun 29, 2026",
+        "Program Committee member, main conference."
+      ],
+      "link": {
+        "label": "Conference Page",
+        "url": "https://icteri.org/icteri-2026/"
+      }
+    },
+    {
+      "title": "Reviewer — HEAL @ CHI 2026 (OpenReview)",
+      "lines": [
+        "Third Workshop on Human-Centered Evaluation and Auditing of Language Models: AI Agents-in-the-Loop (HEAL@CHI'26)",
+        "Reviewer."
+      ],
+      "link": {
+        "label": "Workshop Page",
+        "url": "https://heal-workshop.github.io/"
+      }
+    },
+    {
+      "title": "Committee Member — Student Scientific Poster Competition",
+      "lines": [
+        "Ukrainian Catholic University",
+        "Committee member for the student scientific poster competition."
+      ],
+      "link": {
+        "label": "Event Page",
+        "url": "https://ucu.edu.ua/news/v-uku-provely-konkurs-naukovyh-posteriv-studentiv/"
+      }
+    },
+    {
+      "title": "Data Science School 2025",
+      "lines": [
+        "Lviv Polytechnic National University | July 21-25, 2025",
+        "Member of the organizing committee in partnership with AI House; prepared final competition tasks."
+      ],
+      "link": {
+        "label": "Event Page",
+        "url": "https://aihouse.org.ua/en/event/data-science-school-2025/"
+      }
+    },
+    {
+      "title": "Defense of bachelor's degrees | IT and Business Analysis",
+      "lines": [
+        "Ukrainian Catholic University | June 3-6, 2025",
+        "Member of the Bachelor's thesis defense committee"
+      ],
+      "link": {
+        "label": "Event Page",
+        "url": "https://apps.ucu.edu.ua/zahysty-bakalavrskyh-dyplomnyh-robit-3-6-chervnya-2025/"
+      }
+    },
+    {
+      "title": "ML Week",
+      "lines": [
+        "Lviv Polytechnic National University | January 27 - February 1, 2025",
+        "Mentor for students in partnership with AI House"
+      ],
+      "link": {
+        "label": "Event Page",
+        "url": "https://science.lpnu.ua/ml-week-2025"
+      }
+    },
+    {
+      "title": "WinWin Deep Tech Accelerator",
+      "lines": [
+        "AI House | Nov 23, 2024 — Feb 15, 2025",
+        "Mentor for start-ups"
+      ],
+      "link": {
+        "label": "Accelerator Page",
+        "url": "https://aihouse.org.ua/en/event/deep-scale-ai-startup-accelerator/"
+      }
+    }
+  ]
+}

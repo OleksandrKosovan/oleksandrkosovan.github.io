@@ -1,0 +1,28 @@
+---
+import Arrow from './Arrow.astro';
+import Icon from './Icon.astro';
+import { profiles, site } from '../site';
+---
+<footer>
+  <div class="inner">
+    <div class="who"><span class="name">{site.displayName}</span><span>{site.tagline}</span></div>
+    <div class="links">
+      {profiles.map((p) => <a href={p.url} target="_blank" rel="me noopener" data-track="contact">{p.label}<Arrow size={12} /></a>)}
+      <button type="button" class="cookies" data-consent-open>Cookies</button>
+    </div>
+    <a class="top" href="#top"><Icon name="up" />Back to top</a>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--accent); }
+  .inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; max-width: 1224px; margin: 0 auto; padding: 24px 48px; font-size: 14px; color: var(--text-3); }
+  .who { display: flex; flex-direction: column; gap: 4px; }
+  .name { font-size: 16px; font-weight: 600; color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+  .links a { display: inline-flex; align-items: center; color: #3c4043; }
+  .cookies { border: 0; background: none; font: inherit; color: #3c4043; cursor: pointer; }
+  .cookies:hover { text-decoration: underline; text-underline-offset: .22em; }
+  .top { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; color: #3c4043; }
+  @media (max-width: 760px) { .inner { padding: 24px 20px; } }
+</style>

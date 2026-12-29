@@ -1,0 +1,80 @@
+---
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { courses, mentoring } from '../data/teaching';
+---
+<Base
+  title="Teaching & Mentoring – Oleksandr Kosovan"
+  description="Courses taught by Oleksandr Kosovan at the Ukrainian Catholic University, and the students and collaborators he has supervised."
+  keywords={['teaching', 'Artificial Intelligence course', 'thesis supervision']}
+>
+  <main class="page">
+    <div class="page-head">
+      <h1 class="page-title">Teaching &amp; Mentoring</h1>
+      <nav class="chips" aria-label="On this page"><a class="chip" href="#courses">Courses</a><a class="chip" href="#mentoring">Students &amp; collaborators</a></nav>
+    </div>
+
+    <section id="courses">
+      <h2 class="section-title">Teaching</h2>
+      <div class="courses">
+        {courses.map((c) => (
+          <a class="course" href={c.url} target="_blank">
+            <span class="icon"><Icon name={c.icon} /></span>
+            <span class="title">{c.title}</span>
+            <span class="note">{c.note}</span>
+            <span class="more">{c.link} ↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="mentoring">
+      <h2 class="section-title">Collaborators &amp; Interns</h2>
+      <div class="years">
+        {mentoring.map((y) => (
+          <div class="year">
+            <div class="year-head"><span class="label">{y.year}</span><span class="count">academic year · {y.students.length} {y.students.length === 1 ? 'student' : 'students'}</span></div>
+            {y.students.map((s) => (
+              <article>
+                <div class="who"><h3>{s.name}</h3><span class="level">{s.level}</span><span class="badge">{s.badge}</span></div>
+                <div class="work">{s.work.map((w) => <p set:html={w} />)}</div>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  #courses .section-title { padding-bottom: 24px; }
+  .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 20px; padding-bottom: 24px; }
+  .course { display: flex; flex-direction: column; gap: 14px; min-height: 200px; padding: 24px 26px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--text); transition: border-color .15s ease; }
+  .course:hover { border-color: var(--accent); text-decoration: none; }
+  .icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); }
+  .title { font-size: 22px; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+  .note { color: var(--text-2); }
+  .more { margin-top: auto; font-size: 15px; font-weight: 540; color: var(--accent); }
+  #mentoring { margin-top: 24px; }
+  #mentoring .section-title { padding: 56px 0 32px; }
+  .years { display: flex; flex-direction: column; gap: 20px; }
+  .year { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 18px; background: #f7f3f5; }
+  .year-head { display: flex; align-items: baseline; gap: 10px; padding: 0 4px 4px; }
+  .label { font-size: 17px; font-weight: 540; color: var(--accent); }
+  .count, .level { font-size: 14px; color: var(--text-3); }
+  article { display: grid; grid-template-columns: 260px 1fr; gap: 8px 32px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .who { display: flex; flex-direction: column; gap: 8px; }
+  h3 { font-size: 19px; font-weight: 540; line-height: 1.3; text-wrap: wrap; }
+  .badge { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 3px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 540; }
+  .work { font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .work p { margin-bottom: 8px; }
+  .work p:only-child:last-child { margin-bottom: 0; }
+  .work :global(a) { font-weight: 540; }
+  @media (max-width: 760px) {
+    #mentoring { margin-top: 0; }
+    #mentoring .section-title { padding: 32px 0 24px; }
+    .year { padding: 16px; }
+    article { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+  }
+</style>

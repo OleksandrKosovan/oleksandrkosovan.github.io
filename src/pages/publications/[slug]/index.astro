@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import Arrow from '../../../components/Arrow.astro';
+import BibTeX from '../../../components/BibTeX.astro';
+import Icon from '../../../components/Icon.astro';
+import Base from '../../../layouts/Base.astro';
+import { paperPages } from '../../../data/paper-pages';
+import { getPosts, postUrl } from '../../../lib/blog';
+import { absolute, arxivId, papers, type Paper } from '../../../lib/papers';
+import { site } from '../../../site';
+
+export const getStaticPaths = () =>
+  papers.filter((p) => p.page).map((paper) => ({ params: { slug: `${paper.key}-${paper.year}` }, props: { paper } }));
+
+const { paper } = Astro.props as { paper: Paper };
+const page = paperPages[paper.key];
+const f = paper.fields;
+const arxiv = arxivId(paper);
+const pdf = arxiv && `https://arxiv.org/pdf/${arxiv}`;
+const [firstPage, lastPage] = (f.pages ?? '').split(/-+/);
+const post = (await getPosts()).find((p) => p.data.papers.includes(paper.key));
+const citation: [string, string | undefined][] = [
+  ['citation_title', paper.title],
+  ...paper.authors.map((a): [string, string] => ['citation_author', a]),
+  ['citation_publication_date', paper.year],
+  [f.journal ? 'citation_journal_title' : 'citation_conference_title', paper.venue],
+  ['citation_volume', f.volume],
+  ['citation_issue', f.number],
+  ['citation_firstpage', firstPage],
+  ['citation_lastpage', lastPage],
+  ['citation_doi', f.doi],
+  ['citation_arxiv_id', arxiv],
+  ['citation_pdf_url', pdf],
+  ['citation_abstract_html_url', absolute(paper.page!)],
+];
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: paper.title,
+  name: paper.title,
+  author: paper.authors.map((name) => (name === site.name ? { '@id': `${site.url}/#person`, '@type': 'Person', name } : { '@type': 'Person', name })),
+  datePublished: paper.year,
+  isPartOf: { '@type': 'Periodical', name: paper.venue },
+  abstract: page.summary.join(' '),
+  keywords: page.keywords.join(', '),
+  url: absolute(paper.page!),
+  ...(f.doi && { identifier: `https://doi.org/${f.doi}`, sameAs: `https://doi.org/${f.doi}` }),
+};
+---
+<Base title={`${paper.title} – ${site.name}`} description={page.description} keywords={page.keywords} image={page.hero.src} type="article" jsonLd={[article]}>
+  <Fragment slot="head">
+    {citation.filter(([, v]) => v).map(([name, content]) => <meta name={name} content={content} />)}
+    <link rel="alternate" type="text/markdown" href={`${paper.page}index.md`} />
+  </Fragment>
+  <main class="page page--article">
+    <a class="back-link" href="/research/#publications">← All publications</a>
+    <section class="hero">
+      <div class="status">{page.status}</div>
+      <h1>{paper.title}</h1>
+      <p class="authors">{paper.authors.map((a, i) => <Fragment>{i > 0 && <Fragment>, &nbsp;</Fragment>}<span class:list={{ me: a === site.name }}>{a}</span></Fragment>)}</p>
+      <p class="proceedings">{page.proceedings}</p>
+      <div class="btn-row">
+        {page.links.map((l, i) => <a class:list={['btn', 'btn--sm', { 'btn--dark': i === 0 }]} href={l.url} target="_blank"><Icon name={l.icon} />{l.label}<Arrow /></a>)}
+        {post && <a class="btn btn--sm" href={postUrl(post)}><Icon name="pencil" />Blog</a>}
+        <a class="btn btn--sm" href="#cite"><Icon name="cite" />Cite</a>
+      </div>
+    </section>
+    <figure class="cover">
+      <Image src={page.hero.src} alt={page.hero.alt} widths={[600, 1128, 1800]} sizes="(max-width: 1224px) 100vw, 1128px" loading="eager" fetchpriority="high" />
+      <figcaption>{page.hero.caption}</figcaption>
+    </figure>
+    <section class="split">
+      <h2>Summary</h2>
+      <div class="prose">{page.summary.map((t) => <p>{t}</p>)}</div>
+    </section>
+    <section>
+      <h2>Key findings</h2>
+      <div class="findings">{page.findings.map((x) => <div><div class="value">{x.value}</div><div class="label">{x.text}</div></div>)}</div>
+    </section>
+    <section class="split">
+      <h2>Method</h2>
+      <ol>{page.method.map((m, i) => <li><span class="num">{i + 1}</span><div><h3>{m.title}</h3><div class="step">{m.text}</div></div></li>)}</ol>
+    </section>
+    {page.figure && (
+      <section>
+        <figure><Image class="plot" src={page.figure.src} alt={page.figure.alt} widths={[600, 960, 1600]} sizes="(max-width: 1056px) 100vw, 960px" /><figcaption>{page.figure.caption}</figcaption></figure>
+      </section>
+    )}
+    <section class="split">
+      <h2>Talks &amp; coverage</h2>
+      <div class="coverage">
+        {page.coverage.map((c) => <div><h3>{c.title}</h3><div class="note">{c.note} · <a href={c.link.url} target="_blank">{c.link.label}<Arrow /></a></div></div>)}
+      </div>
+    </section>
+    <section id="cite">
+      <div class="cite-head"><h2>How to cite</h2>{paper.bibtex && <button type="button" class="btn btn--sm" data-copy-bibtex>Copy BibTeX</button>}</div>
+      <p class="citation" set:html={page.citation} />
+      {paper.bibtex ? <BibTeX code={paper.bibtex} /> : <p class="citation">Please cite the extended version of this paper.</p>}
+    </section>
+  </main>
+</Base>
+
+<style>
+  .hero { max-width: 980px; margin: 0 auto; padding: 48px 0 40px; border: 0; text-align: center; }
+  .status { margin-bottom: 20px; font-size: 15px; font-weight: 540; color: var(--text-2); }
+  h1 { margin-bottom: 28px; font-size: 54px; line-height: 1.12; }
+  .authors { margin-bottom: 8px; font-size: 18px; line-height: 1.7; }
+  .me { color: var(--accent); font-weight: 560; }
+  .proceedings { margin-bottom: 32px; color: var(--text-3); }
+  .cover { margin-bottom: 56px; }
+  .cover img { display: block; width: 100%; height: auto; border-radius: 16px; background: #e8eaed; }
+  figcaption { margin-top: 14px; font-size: 15px; line-height: 1.55; color: var(--text-3); text-align: center; }
+  section:not(.hero) { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { margin-bottom: 20px; font-size: 32px; line-height: 1.2; }
+  .split { display: flex; flex-wrap: wrap; gap: 24px 64px; }
+  .split h2 { flex: 0 0 220px; }
+  .prose, ol, .coverage { flex: 1 1 560px; min-width: 0; }
+  .prose p { margin-bottom: 1em; font-size: 18px; line-height: 1.65; color: #3c4043; }
+  .findings { display: flex; flex-wrap: wrap; gap: 20px; }
+  .findings > div { flex: 1 1 240px; padding: 28px 28px 24px; border: 1px solid var(--line); border-radius: 16px; }
+  .value { margin-bottom: 10px; font-size: 44px; font-weight: 500; line-height: 1.05; color: var(--accent); }
+  .label, .note { color: var(--text-2); }
+  ol { display: flex; flex-direction: column; gap: 20px; list-style: none; }
+  li { display: flex; gap: 20px; }
+  .num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 999px; font-weight: 540; color: var(--accent); }
+  h3 { margin-bottom: 4px; font-size: 19px; font-weight: 540; text-wrap: wrap; }
+  .step { font-size: 17px; line-height: 1.6; color: var(--text-2); }
+  .plot { display: block; width: 100%; max-width: 960px; height: auto; margin: 0 auto; border-radius: 12px; }
+  .coverage > div + div { margin-top: 24px; }
+  .note a { font-weight: 540; }
+  .cite-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .citation { margin-bottom: 20px; font-size: 17px; line-height: 1.6; color: #3c4043; overflow-wrap: anywhere; }
+  @media (max-width: 760px) {
+    .hero { padding: 32px 0; }
+    h1 { font-size: 32px; margin-bottom: 20px; }
+    .authors { font-size: 16px; }
+    .cover { margin-bottom: 40px; }
+    section:not(.hero) { padding: 36px 0; }
+    .split { gap: 0; }
+    .split h2, .prose, ol, .coverage { flex-basis: 100%; }
+    h2 { font-size: 26px; }
+  }
+</style>

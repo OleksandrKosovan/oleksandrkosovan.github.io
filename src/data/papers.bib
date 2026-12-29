@@ -1,0 +1,163 @@
+% Single source for the Research page, paper pages, llms.txt and llms-full.txt. Newest entries first.
+% Standard BibTeX fields are what visitors copy. Fields starting with x_ are for the site only:
+%   x_citation  citation text shown on the Research page (HTML)
+%   x_image     file in src/assets/papers/, with x_imagealt; or x_badge = {Big text | small text} when there is no image
+%   x_links     one link per line: Label -> URL
+%   x_abstract, x_keywords  optional, used in llms-full.txt and on the paper page
+%   x_workshop  {true} for a workshop version that should not be cited on its own: hides BibTeX
+% A paper gets its own page when src/data/paper-pages.ts has an entry with the same key.
+
+@inproceedings{waiterfpv,
+  title     = {Seeing the Unseen: Toward Vision-Based Detection of Waiter FPV Drones},
+  author    = {Prytula, Y. and Kosovan, Oleksandr},
+  booktitle = {Proc. SPIE 14290, Artificial Intelligence for Security and Defence Applications IV},
+  pages     = {1429002},
+  year      = {2026},
+  doi       = {10.1117/12.3116639},
+  x_citation = {Prytula, Y., &amp; Kosovan, O. (2026). Seeing the unseen: toward vision-based detection of waiter FPV drones. <em>Proc. SPIE 14290, Artificial Intelligence for Security and Defence Applications IV</em>, 1429002.},
+  x_badge    = {SPIE | Security +<br>Defence 2026},
+  x_links    = {
+    Full Text | DOI: 10.1117/12.3116639 -> https://doi.org/10.1117/12.3116639
+  }
+}
+
+@misc{slamlowlight,
+  title         = {SLAM in Low-Light Environments: Project Report},
+  author        = {Basystyi, O. and Stasyshyn, A. and Kosovan, Oleksandr and Prytula, Y.},
+  year          = {2026},
+  eprint        = {2607.17699},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2607.17699},
+  x_citation = {Basystyi, O., Stasyshyn, A., Kosovan, O., &amp; Prytula, Y. (2026). SLAM in Low-Light Environments: Project Report. <em>arXiv preprint arXiv:2607.17699</em>.},
+  x_badge    = {arXiv | Preprint<br>2026},
+  x_links    = {
+    Arxiv -> https://arxiv.org/abs/2607.17699
+  }
+}
+
+@inproceedings{rlcua,
+  title         = {Reinforcement Learning for Computer-Use Agents with Autonomous Evaluation},
+  author        = {Sumyk, Marta and Kosovan, Oleksandr},
+  booktitle     = {GLOW Workshop @ IJCAI-ECAI 2026 (Bremen)},
+  year          = {2026},
+  eprint        = {2606.24515},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2606.24515},
+  x_citation = {Sumyk, M., &amp; Kosovan, O. (2026). Reinforcement Learning for Computer-Use Agents with Autonomous Evaluation. <em>GLOW Workshop @ IJCAI-ECAI 2026 (Bremen)</em>},
+  x_image    = {glow-ijcai-2026.png},
+  x_imagealt = {GLOW Workshop @ IJCAI-ECAI 2026},
+  x_links    = {
+    Arxiv -> https://arxiv.org/abs/2606.24515
+    GLOW Workshop -> https://glow-ijcai-2026.github.io/glow-ijcai-2026/
+  }
+}
+
+@inproceedings{cuaaudit,
+  title         = {CUAAudit: Meta-Evaluation of Vision-Language Models as Auditors of Autonomous Computer-Use Agents},
+  author        = {Sumyk, Marta and Kosovan, Oleksandr},
+  booktitle     = {HEAL @ CHI 2026 Workshop on Human-centered Evaluation and Auditing of Language Models},
+  year          = {2025},
+  eprint        = {2603.10577},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2603.10577},
+  x_citation = {Sumyk, M., &amp; Kosovan, O. (2025). CUAAudit: Meta-Evaluation of Vision-Language Models as Auditors of Autonomous Computer-Use Agents. <em>HEAL @ CHI 2026 Workshop on Human-centered Evaluation and Auditing of Language Models</em>},
+  x_image    = {heal-workshop.png},
+  x_imagealt = {HEAL CHI 2026 Workshop},
+  x_links    = {
+    Arxiv -> https://arxiv.org/abs/2603.10577
+    Poster -> /pdf/CHI26_workshop_poster.pdf
+    HEAL Workshop -> https://heal-workshop.github.io/#accepted
+  }
+}
+
+@inproceedings{arewedoneyet,
+  title         = {"Are We Done Yet?": A Vision-Based Judge for Autonomous Task Completion of Computer Use Agents},
+  author        = {Sumyk, Marta and Kosovan, Oleksandr},
+  booktitle     = {Proceedings of AAAI 2026 Workshop on Trust and Control in Agentic AI (TrustAgent)},
+  year          = {2025},
+  eprint        = {2511.20067},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2511.20067},
+  x_citation = {Sumyk, M., &amp; Kosovan, O. (2025). “Are We Done Yet?”: A Vision-Based Judge for Autonomous Task Completion of Computer Use Agents. <em>Proceedings of AAAI 2026 Workshop on Trust and Control in Agentic AI (TrustAgent)</em>},
+  x_image    = {aaai26.png},
+  x_imagealt = {AAAI26 Cover},
+  x_links    = {
+    Arxiv -> https://arxiv.org/abs/2511.20067
+    Poster -> /pdf/poster-aaai.pdf
+    TrustAgent Workshop -> https://trustagenticai.github.io/AAAI2026/paper.html
+  }
+}
+
+@article{rwfork,
+  title   = {Characterizing Knowledge Manipulation in a Russian Wikipedia Fork},
+  author  = {Trokhymovych, Mykola and Kosovan, Oleksandr and Forrester, Nathan
+             and Arag{\'o}n, Pablo and Saez-Trumper, Diego and Baeza-Yates, Ricardo},
+  journal = {Proceedings of the International AAAI Conference on Web and Social Media},
+  volume  = {19},
+  number  = {1},
+  pages   = {1924--1936},
+  year    = {2025},
+  month   = {Jun.},
+  doi     = {10.1609/icwsm.v19i1.35910},
+  url     = {https://ojs.aaai.org/index.php/ICWSM/article/view/35910},
+  x_eprint   = {2504.10663},
+  x_citation = {Trokhymovych, M., Kosovan, O., Forrester, N., Aragón, P., Saez-Trumper, D., &amp; Baeza-Yates, R. (2025). Characterizing Knowledge Manipulation in a Russian Wikipedia Fork. <em>Proceedings of the International AAAI Conference on Web and Social Media</em>, 19(1), 1924-1936.},
+  x_image    = {icwsm25.jpg},
+  x_imagealt = {Journal of Digital Science Cover},
+  x_links    = {
+    Full Text | DOI: 10.1609/icwsm.v19i1.35910 -> https://doi.org/10.1609/icwsm.v19i1.35910
+  }
+}
+
+@inproceedings{hiddenpersuasion,
+  title     = {Hidden Persuasion: Detecting Manipulative Narratives on Social Media During the 2022 Russian Invasion of Ukraine},
+  author    = {Akhynko, Kateryna and Kosovan, Oleksandr and Trokhymovych, Mykola},
+  booktitle = {Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025)},
+  pages     = {194--202},
+  address   = {Vienna, Austria (online)},
+  publisher = {Association for Computational Linguistics},
+  year      = {2025},
+  doi       = {10.18653/v1/2025.unlp-1.19},
+  x_citation = {Kateryna Akhynko, Oleksandr Kosovan, and Mykola Trokhymovych. 2025. Hidden Persuasion: Detecting Manipulative Narratives on Social Media During the 2022 Russian Invasion of Ukraine. <em>In Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025)</em>, pages 194–202, Vienna, Austria (online). Association for Computational Linguistics.},
+  x_image    = {unlp-2025.png},
+  x_imagealt = {Journal of Digital Science Cover},
+  x_links    = {
+    Full Text | DOI: 10.18653/v1/2025.unlp-1.19 -> https://doi.org/10.18653/v1/2025.unlp-1.19
+  }
+}
+
+@incollection{salesforecasting,
+  title     = {Complex Comparison of Statistical and Econometrics Methods for Sales Forecasting},
+  author    = {Kosovan, Oleksandr and Datsko, M.},
+  editor    = {Silhavy, R. and Silhavy, P.},
+  booktitle = {Data Analytics in System Engineering. CoMeSySo 2023},
+  series    = {Lecture Notes in Networks and Systems},
+  volume    = {935},
+  publisher = {Springer, Cham},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-54820-8_27},
+  x_citation = {Kosovan, O., Datsko, M. (2024). Complex Comparison of Statistical and Econometrics Methods for Sales Forecasting. In: Silhavy, R., Silhavy, P. (eds) Data Analytics in System Engineering. CoMeSySo 2023. Lecture Notes in Networks and Systems, vol 935. Springer, Cham.},
+  x_image    = {journal-1.jpg},
+  x_imagealt = {Journal of Digital Science Cover},
+  x_links    = {
+    Full Text | DOI: 10.1007/978-3-031-54820-8_27 -> https://doi.org/10.1007/978-3-031-54820-8_27
+  }
+}
+
+@incollection{geodd,
+  title     = {GeoDD: End-to-End Spatial Data De-duplication System},
+  author    = {Trokhymovych, Mykola and Kosovan, Oleksandr},
+  editor    = {Silhavy, R. and Silhavy, P. and Prokopova, Z.},
+  booktitle = {Data Science and Algorithms in Systems. CoMeSySo 2022},
+  series    = {Lecture Notes in Networks and Systems},
+  volume    = {597},
+  publisher = {Springer, Cham},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-21438-7_60},
+  x_citation = {Trokhymovych, M., Kosovan, O. (2023). GeoDD: End-to-End Spatial Data De-duplication System. In: Silhavy, R., Silhavy, P., Prokopova, Z. (eds) Data Science and Algorithms in Systems. CoMeSySo 2022. Lecture Notes in Networks and Systems, vol 597. Springer, Cham.},
+  x_image    = {journal-2.jpg},
+  x_imagealt = {Journal of Digital Science Cover},
+  x_links    = {
+    Full Text | DOI: 10.1007/978-3-031-21438-7_60 -> https://doi.org/10.1007/978-3-031-21438-7_60
+  }
+}

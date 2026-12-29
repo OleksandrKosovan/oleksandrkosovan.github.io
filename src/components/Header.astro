@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { nav, site } from '../site';
+const path = Astro.url.pathname;
+// Paper pages belong to Research.
+const current = (href: string) => path.startsWith(href) || (href === '/research/' && path.startsWith('/publications/'));
+---
+<header class="site-header">
+  <div class="bar">
+    <a class="name" href="/">{site.displayName}</a>
+    <nav aria-label="Main">
+      <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+    </nav>
+    <a class="blog" href="/blog/" aria-current={current('/blog/') ? 'page' : undefined}><Icon name="pencil" />Blog</a>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 9; background: #fff; border-bottom: 1px solid #e8eaed; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; min-height: 67px; max-width: 1850px; margin: 0 auto; padding: 8px 48px; }
+  a, a:hover { color: var(--text); text-decoration: none; }
+  .name { flex: none; font-size: 17px; font-weight: 540; }
+  nav { margin-left: auto; }
+  ul { display: flex; flex-wrap: wrap; gap: 6px 32px; list-style: none; font-size: 15px; font-weight: 520; }
+  li a:hover, li a[aria-current] { color: var(--accent); }
+  .blog { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; font-weight: 540; white-space: nowrap; }
+  .blog[aria-current] { border-color: var(--accent); background: var(--accent); color: #fff; }
+  @media (max-width: 900px) {
+    .site-header { position: static; }
+    .bar { padding: 12px 20px; justify-content: space-between; }
+    nav { order: 3; flex-basis: 100%; margin-left: 0; }
+    ul { gap: 4px 20px; }
+    li a { display: inline-block; padding: 4px 0; }
+  }
+</style>
