@@ -102,6 +102,11 @@
   {
     "date": "June 30, 2025",
     "title": "What is generative AI and what are the ethics involved in it?",
+    "photo": {
+      "file": "generative-ai-and-ethics.png",
+      "alt": "Oleksandr Kosovan pointing at a slide while lecturing to a class",
+      "position": "50% 50%"
+    },
     "event": "Digital Humanities Summer School 2025",
     "links": [
       {
