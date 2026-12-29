@@ -7,10 +7,16 @@ export const courses: { title: string; part?: string; note: string; link?: strin
   {
     title: 'Advanced NLP',
     part: 'Taught the “RAG and Agents” module',
-    note: "Ukrainian Catholic University · Master's program in Data Science · December 2025, December 2026",
+    note: "Ukrainian Catholic University · Master's program in Data Science · December 2026",
     icon: 'chat',
   },
   { title: 'Artificial Intelligence', note: "Ukrainian Catholic University · Bachelor's program · Autumn 2026", link: 'Course page', url: aiCourse, icon: 'chip' },
+  {
+    title: 'Advanced NLP',
+    part: 'Taught the “RAG and Agents” module',
+    note: "Ukrainian Catholic University · Master's program in Data Science · December 2025",
+    icon: 'chat',
+  },
   { title: 'Artificial Intelligence', note: "Ukrainian Catholic University · Bachelor's program · Autumn 2025", link: 'Course page', url: aiCourse, icon: 'chip' },
   {
     title: 'NLP: From Classical Roots to Generative AI',
