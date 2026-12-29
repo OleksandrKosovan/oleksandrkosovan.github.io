@@ -21,7 +21,7 @@ const interestIcons: IconName[] = ['nlp', 'propaganda', 'agents', 'dualuse', 'ec
       <p>Research Scientist working across artificial intelligence, natural language processing, and social science</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="/research/"><Icon name="publications" />Publications</a>
-        {profiles.map((p) => <a class="btn" href={p.url} rel="me" data-track="contact"><Icon name={profileIcons[p.label]} />{p.label}</a>)}
+        {profiles.map((p) => <a class="btn" href={p.url} target="_blank" rel="me noopener" data-track="contact"><Icon name={profileIcons[p.label]} />{p.label}</a>)}
       </div>
     </section>
 
