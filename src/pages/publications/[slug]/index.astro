@@ -6,7 +6,7 @@ import Icon from '../../../components/Icon.astro';
 import Base from '../../../layouts/Base.astro';
 import { paperPages, type PaperLinkIcon, type PaperPage } from '../../../data/paper-pages';
 import { getPosts, postUrl } from '../../../lib/blog';
-import { absolute, arxivId, papers, plain, type Paper } from '../../../lib/papers';
+import { absolute, arxivId, authorSites, linkAuthors, papers, plain, type Paper } from '../../../lib/papers';
 import { site } from '../../../site';
 
 export const getStaticPaths = () =>
@@ -63,7 +63,7 @@ const article = {
     <section class="hero">
       {page && <div class="status">{page.status}</div>}
       <h1>{paper.title}</h1>
-      <p class="authors">{paper.authors.map((a, i) => <Fragment>{i > 0 && <Fragment>, &nbsp;</Fragment>}<span class:list={{ me: a === site.name }}>{a}</span></Fragment>)}</p>
+      <p class="authors">{paper.authors.map((a, i) => <Fragment>{i > 0 && <Fragment>, &nbsp;</Fragment>}{authorSites[a] ? <a href={authorSites[a]} target="_blank">{a}<Arrow /></a> : <span class:list={{ me: a === site.name }}>{a}</span>}</Fragment>)}</p>
       <p class="proceedings">{page?.proceedings ?? (/\b20\d\d\b/.test(paper.venue) ? paper.venue : `${paper.venue}, ${paper.year}`)}</p>
       <div class="btn-row">
         {links.map((l, i) => <a class:list={['btn', 'btn--sm', { 'btn--dark': i === 0 }]} href={l.url} target="_blank">{l.icon && <Icon name={l.icon} />}{l.label}<Arrow /></a>)}
@@ -107,7 +107,7 @@ const article = {
     )}
     <section id="cite">
       <div class="cite-head"><h2>{page ? 'How to cite' : 'BibTeX'}</h2>{paper.bibtex && <button type="button" class="btn btn--sm" data-copy-bibtex>Copy BibTeX</button>}</div>
-      {page && <p class="citation" set:html={page.citation} />}
+      {page && <p class="citation" set:html={linkAuthors(page.citation)} />}
       {paper.bibtex ? <BibTeX code={paper.bibtex} /> : <p class="citation">Please cite the extended version of this paper.</p>}
     </section>
   </main>
@@ -117,7 +117,7 @@ const article = {
   .hero { max-width: 980px; margin: 0 auto; padding: 48px 0 40px; border: 0; text-align: center; }
   .status { margin-bottom: 20px; font-size: 15px; font-weight: 540; color: var(--text-2); }
   h1 { margin-bottom: 28px; font-size: 54px; line-height: 1.12; }
-  .authors { margin-bottom: 8px; font-size: 18px; line-height: 1.7; }
+  .authors { margin-bottom: 8px; font-size: 18px; line-height: 1.7; text-wrap: balance; }
   .me { color: var(--accent); font-weight: 560; }
   .proceedings { margin-bottom: 32px; color: var(--text-3); }
   .btn-row .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

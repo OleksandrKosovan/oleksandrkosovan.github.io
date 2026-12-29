@@ -1,5 +1,6 @@
 import raw from '../data/papers.bib?raw';
 import { site } from '../site';
+import { arrow } from './arrow';
 
 export interface Paper {
   key: string;
@@ -85,6 +86,16 @@ export const paperByKey = (key: string) => {
   if (!p) throw new Error(`No paper "${key}" in papers.bib`);
   return p;
 };
+
+/** Personal sites of co-authors, linked wherever their name is shown */
+export const authorSites: Record<string, string> = { 'Mykola Trokhymovych': 'https://www.trokhymovych.com/' };
+
+/** Link co-authors in a citation (HTML), written as "Given Family" or "Family, G." */
+export const linkAuthors = (html: string) =>
+  Object.entries(authorSites).reduce((out, [name, url]) => {
+    const [given, family] = name.split(' ');
+    return out.replace(new RegExp(`${name}|${family}, ${given[0]}\\.`, 'g'), (m) => `<a href="${url}" target="_blank">${m}${arrow}</a>`);
+  }, html);
 
 export const absolute = (url: string) => new URL(url, site.url).href;
 export const arxivId = (p: Paper) => p.fields.eprint ?? p.fields.x_eprint;
