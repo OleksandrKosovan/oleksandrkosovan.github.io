@@ -3,7 +3,6 @@ export const site = {
   name: 'Oleksandr Kosovan',
   displayName: 'Oleksandr KOSOVAN',
   nameUk: 'Олександр Косован',
-  tagline: 'Research Scientist · AI, NLP & social science',
   bio: 'Oleksandr Kosovan is a Research Scientist working across artificial intelligence, natural language processing, and social science. He studies how information is manipulated online, how to tell whether AI agents really do what we ask of them, and how ground robots can navigate on their own.',
   gaId: 'G-E852QYSYP2',
   // Paste the tokens from Google Search Console and Bing Webmaster Tools here; empty values are not rendered.
