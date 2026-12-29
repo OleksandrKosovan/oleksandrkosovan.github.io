@@ -47,11 +47,11 @@ import data from '../data/experience.json';
 
 <style>
   .row { display: grid; grid-template-columns: 1fr 112px 1fr; align-items: center; padding-bottom: 40px; }
-  .heads { align-items: end; }
+  .heads { position: relative; align-items: end; }
   .heads h2 { font-size: 40px; line-height: 1.15; }
   .heads h2:first-child { text-align: right; }
   .timeline { position: relative; }
-  .timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--accent); }
+  .heads::before, .timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--accent); }
   .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .year { display: flex; justify-content: center; }
   .year span { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
