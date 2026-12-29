@@ -100,4 +100,11 @@ export const markAuthors = (html: string) =>
 
 export const absolute = (url: string) => new URL(url, site.url).href;
 export const arxivId = (p: Paper) => p.fields.eprint ?? p.fields.x_eprint;
+/** The citation from the Research list (HTML), ending with the DOI or arXiv address */
+export const fullCitation = (p: Paper) => {
+  const cite = p.fields.x_citation.replace(/(?<!\.)(<\/em>)?$/, '$1.');
+  const arxiv = arxivId(p);
+  const url = p.fields.doi ? `https://doi.org/${p.fields.doi}` : arxiv && `https://arxiv.org/abs/${arxiv}`;
+  return url ? `${cite} ${url}` : cite;
+};
 export const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');

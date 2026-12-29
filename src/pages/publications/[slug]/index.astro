@@ -6,7 +6,7 @@ import Icon from '../../../components/Icon.astro';
 import Base from '../../../layouts/Base.astro';
 import { paperExtras, paperPages, type PaperLinkIcon, type PaperPage } from '../../../data/paper-pages';
 import { getPosts, postUrl } from '../../../lib/blog';
-import { absolute, arxivId, authorSites, markAuthors, papers, plain, type Paper } from '../../../lib/papers';
+import { absolute, arxivId, authorSites, fullCitation, markAuthors, papers, plain, type Paper } from '../../../lib/papers';
 import { site } from '../../../site';
 
 export const getStaticPaths = () =>
@@ -117,8 +117,8 @@ const article = {
       </section>
     )}
     <section id="cite">
-      <div class="cite-head"><h2>{page ? 'How to cite' : 'BibTeX'}</h2>{paper.bibtex && <button type="button" class="btn btn--sm" data-copy-bibtex>Copy BibTeX</button>}</div>
-      {page && <p class="citation" set:html={markAuthors(page.citation)} />}
+      <div class="cite-head"><h2>How to cite</h2>{paper.bibtex && <button type="button" class="btn btn--sm" data-copy-bibtex>Copy BibTeX</button>}</div>
+      <p class="citation" set:html={markAuthors(page?.citation ?? fullCitation(paper))} />
       {paper.bibtex ? <BibTeX code={paper.bibtex} /> : <p class="citation">Please cite the extended version of this paper.</p>}
     </section>
   </main>
