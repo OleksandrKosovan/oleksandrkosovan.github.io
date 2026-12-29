@@ -4,7 +4,7 @@ import Arrow from '../../../components/Arrow.astro';
 import BibTeX from '../../../components/BibTeX.astro';
 import Icon from '../../../components/Icon.astro';
 import Base from '../../../layouts/Base.astro';
-import { paperPages, type PaperLinkIcon, type PaperPage } from '../../../data/paper-pages';
+import { paperExtras, paperPages, type PaperLinkIcon, type PaperPage } from '../../../data/paper-pages';
 import { getPosts, postUrl } from '../../../lib/blog';
 import { absolute, arxivId, authorSites, linkAuthors, papers, plain, type Paper } from '../../../lib/papers';
 import { site } from '../../../site';
@@ -14,10 +14,12 @@ export const getStaticPaths = () =>
 
 const { paper } = Astro.props as { paper: Paper };
 const page: PaperPage | undefined = paperPages[paper.key];
+const extra = paperExtras[paper.key];
 const f = paper.fields;
 const icon = (label: string): PaperLinkIcon | undefined =>
   /^full text/i.test(label) ? 'paper' : /^arxiv/i.test(label) ? 'arxiv' : /^poster/i.test(label) ? 'poster' : undefined;
-const links: { label: string; url: string; icon?: PaperLinkIcon }[] = page?.links ?? paper.links.map((l) => ({ ...l, icon: icon(l.label) }));
+const links: { label: string; url: string; icon?: PaperLinkIcon }[] = 
+  page?.links ?? [...paper.links, ...(extra?.links ?? [])].map((l) => ({ url: l.url, label: l.label.replace(/^full text \|.*/i, 'Paper'), icon: icon(l.label) }));
 const inVenue = Boolean(f.journal ?? f.booktitle);
 const abstract = f.x_abstract && plain(f.x_abstract);
 const description = page?.description ?? `${paper.authors.join(', ')}. ${paper.venue}, ${paper.year}. Abstract, links and BibTeX.`;
@@ -105,6 +107,15 @@ const article = {
         <div class="prose"><p>{abstract}</p></div>
       </section>
     )}
+    {extra && (
+      <section class="split">
+        <h2>{extra.section.title}</h2>
+        <div class="prose">
+          <p>{extra.section.text}</p>
+          <Image class="certificate" src={extra.section.image.src} alt={extra.section.image.alt} widths={[600, 960, 1280]} sizes="(max-width: 760px) 100vw, 640px" />
+        </div>
+      </section>
+    )}
     <section id="cite">
       <div class="cite-head"><h2>{page ? 'How to cite' : 'BibTeX'}</h2>{paper.bibtex && <button type="button" class="btn btn--sm" data-copy-bibtex>Copy BibTeX</button>}</div>
       {page && <p class="citation" set:html={linkAuthors(page.citation)} />}
@@ -120,7 +131,6 @@ const article = {
   .authors { margin-bottom: 8px; font-size: 18px; line-height: 1.7; text-wrap: balance; }
   .me { color: var(--accent); font-weight: 560; }
   .proceedings { margin-bottom: 32px; color: var(--text-3); }
-  .btn-row .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .cover { margin-bottom: 56px; }
   .cover img { display: block; width: 100%; height: auto; border-radius: 16px; background: #e8eaed; }
   figcaption { margin-top: 14px; font-size: 15px; line-height: 1.55; color: var(--text-3); text-align: center; }
@@ -130,6 +140,7 @@ const article = {
   .split h2 { flex: 0 0 220px; }
   .prose, ol, .coverage { flex: 1 1 560px; min-width: 0; }
   .prose p { margin-bottom: 1em; font-size: 18px; line-height: 1.65; color: #3c4043; }
+  .certificate { display: block; width: 100%; max-width: 640px; height: auto; margin-top: 24px; border-radius: 12px; }
   .findings { display: flex; flex-wrap: wrap; gap: 20px; }
   .findings > div { flex: 1 1 240px; padding: 28px 28px 24px; border: 1px solid var(--line); border-radius: 16px; }
   .value { margin-bottom: 10px; font-size: 44px; font-weight: 500; line-height: 1.05; color: var(--accent); }

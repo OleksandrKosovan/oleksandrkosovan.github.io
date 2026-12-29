@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import geoddCertificate from '../assets/papers/geodd-kaggle-certificate.png';
 import rwforkMap from '../assets/papers/rwfork-map.jpg';
 import rwforkHeatmaps from '../assets/papers/rwfork-heatmaps.jpg';
 
@@ -20,7 +21,22 @@ export interface PaperPage {
   citation: string;
 }
 
-/** Content of the paper pages, keyed by the entry key in papers.bib. */
+/** Additions to a paper page made from papers.bib (abstract, links, BibTeX), keyed the same way. */
+export const paperExtras: Record<string, { links: { label: string; url: string }[]; section: { title: string; text: string; image: { src: ImageMetadata; alt: string } } }> = {
+  geodd: {
+    links: [
+      { label: 'Full Text', url: '/pdf/GeoDD.pdf' },
+      { label: 'Kaggle Competition', url: 'https://www.kaggle.com/competitions/foursquare-location-matching' },
+    ],
+    section: {
+      title: 'Kaggle',
+      text: 'The paper uses data from the Kaggle competition Foursquare - Location Matching. The solution placed 37th of 1079 teams (top 4%) and won a silver medal, awarded on July 8, 2022.',
+      image: { src: geoddCertificate, alt: 'Kaggle certificate of achievement: Oleksandr Kosovan, 37th of 1079 teams, silver medalist, Foursquare - Location Matching, July 8, 2022' },
+    },
+  },
+};
+
+/** Content of the full paper pages, keyed by the entry key in papers.bib. */
 export const paperPages: Record<string, PaperPage> = {
   rwfork: {
     description: 'A comparison of 1.9 million articles in Russian Wikipedia and its fork Ruwiki: what was changed, which topics, and how much. ICWSM 2025.',

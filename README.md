@@ -22,7 +22,7 @@ npm run dev      # http://localhost:4321, updates as you edit
 | What | File |
 | --- | --- |
 | Publications | `src/data/papers.bib` (Research page, a page for every paper with its abstract, links and BibTeX, `llms.txt`, `llms-full.txt`) |
-| Full paper page: summary, findings, method (now only `rwfork`) | `src/data/paper-pages.ts` |
+| Full paper page: summary, findings, method (now only `rwfork`); extra links and a section on a paper page (`paperExtras`) | `src/data/paper-pages.ts` |
 | Talks | `src/data/talks.json`; photos go in `src/assets/talks/` and are named in `photo` (`position` sets the crop; `background` shows the image whole on that color, for banners) |
 | Experience and academic service | `src/data/experience.json` |
 | Courses and students | `src/data/teaching.ts` |
