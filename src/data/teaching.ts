@@ -2,9 +2,16 @@ import type { IconName } from './icons';
 
 const aiCourse = 'https://apps.ucu.edu.ua/it-and-decision-analytics/courses-ba/shtuchnyy-intelekt/';
 
-export const courses: { title: string; note: string; link: string; url: string; icon: IconName }[] = [
-  { title: 'Artificial Intelligence', note: 'Ukrainian Catholic University · Autumn 2026', link: 'Course page', url: aiCourse, icon: 'chip' },
-  { title: 'Artificial Intelligence', note: 'Ukrainian Catholic University · Autumn 2025', link: 'Course page', url: aiCourse, icon: 'chip' },
+/** `part` names the part of the course taught; without `url` the card is not a link. */
+export const courses: { title: string; part?: string; note: string; link?: string; url?: string; icon: IconName }[] = [
+  {
+    title: 'Advanced NLP',
+    part: 'Taught the “RAG and Agents” module',
+    note: "Ukrainian Catholic University · Master's program in Data Science · December 2025, December 2026",
+    icon: 'chat',
+  },
+  { title: 'Artificial Intelligence', note: "Ukrainian Catholic University · Bachelor's program · Autumn 2026", link: 'Course page', url: aiCourse, icon: 'chip' },
+  { title: 'Artificial Intelligence', note: "Ukrainian Catholic University · Bachelor's program · Autumn 2025", link: 'Course page', url: aiCourse, icon: 'chip' },
   {
     title: 'NLP: From Classical Roots to Generative AI',
     note: 'Ukrainian Catholic University · Spring 2025',
@@ -12,7 +19,7 @@ export const courses: { title: string; note: string; link: string; url: string; 
     url: 'https://youtube.com/playlist?list=PLr1w0qwTp9lC7O7AvCIat1YikHKPRywoh&si=tGCOFNVIk0QFIkA-',
     icon: 'chat',
   },
-  { title: 'Artificial Intelligence', note: 'Ukrainian Catholic University · Autumn 2024', link: 'Course page', url: aiCourse, icon: 'chip' },
+  { title: 'Artificial Intelligence', note: "Ukrainian Catholic University · Bachelor's program · Autumn 2024", link: 'Course page', url: aiCourse, icon: 'chip' },
 ];
 
 /** `work` holds HTML paragraphs. */

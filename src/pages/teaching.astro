@@ -17,14 +17,18 @@ import { courses, mentoring } from '../data/teaching';
     <section id="courses">
       <h2 class="section-title">Teaching</h2>
       <div class="courses">
-        {courses.map((c) => (
-          <a class="course" href={c.url} target="_blank">
-            <span class="icon"><Icon name={c.icon} /></span>
-            <span class="title">{c.title}</span>
-            <span class="note">{c.note}</span>
-            <span class="more">{c.link} ↗</span>
-          </a>
-        ))}
+        {courses.map((c) => {
+          const Card = c.url ? 'a' : 'div';
+          return (
+            <Card class="course" href={c.url} target={c.url && '_blank'}>
+              <span class="icon"><Icon name={c.icon} /></span>
+              <span class="title">{c.title}</span>
+              {c.part && <span class="part">{c.part}</span>}
+              <span class="note">{c.note}</span>
+              {c.url && <span class="more">{c.link} ↗</span>}
+            </Card>
+          );
+        })}
       </div>
     </section>
 
@@ -51,9 +55,10 @@ import { courses, mentoring } from '../data/teaching';
   #courses .section-title { padding-bottom: 24px; }
   .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 20px; padding-bottom: 24px; }
   .course { display: flex; flex-direction: column; gap: 14px; min-height: 200px; padding: 24px 26px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--text); transition: border-color .15s ease; }
-  .course:hover { border-color: var(--accent); text-decoration: none; }
+  a.course:hover { border-color: var(--accent); text-decoration: none; }
   .icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); }
   .title { font-size: 22px; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+  .part { font-weight: 540; }
   .note { color: var(--text-2); }
   .more { margin-top: auto; font-size: 15px; font-weight: 540; color: var(--accent); }
   #mentoring { margin-top: 24px; }
