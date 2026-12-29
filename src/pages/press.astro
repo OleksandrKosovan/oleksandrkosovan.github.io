@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import kaggleMedal from '../assets/press/kaggle-silver-medal.png';
 import ucuLogo from '../assets/press/ucu-monogram.png';
 import { articles, videos } from '../data/press';
+import { markAuthors } from '../lib/papers';
 ---
 <Base
   title="Press & Awards – Oleksandr Kosovan"
@@ -20,7 +21,7 @@ import { articles, videos } from '../data/press';
         <ul class="awards">
           <li>
             <div class="logo"><Icon name="commons" /></div>
-            <div class="award"><strong>Special Jury Award — Wikimedia Science Photo Contest 2025</strong>"Locations of Altered Articles in Ruwiki, a Clone of Russian Wikipedia. Focus on Ukraine and the Temporarily Occupied Territories" by <a href="https://www.trokhymovych.com/" target="_blank">Mykola Trokhymovych<Arrow /></a>, Oleksandr Kosovan. <a href="https://blog.wikimedia.org.ua/2026/03/13/science-photo-contest-2025-results/" target="_blank">Results announcement<Arrow /></a> | <a href="https://commons.wikimedia.org/wiki/File:%D0%9B%D0%BE%D0%BA%D0%B0%D1%86%D1%96%D1%97_%D0%B7%D0%BC%D1%96%D0%BD%D0%B5%D0%BD%D0%B8%D1%85_%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%B9_%D0%BA%D0%BB%D0%BE%D0%BD%D1%83_%D1%80%D0%BE%D1%81%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%92%D1%96%D0%BA%D1%96%D0%BF%D0%B5%D0%B4%D1%96%D1%97.png" target="_blank">Image/work file<Arrow /></a></div>
+            <div class="award"><strong>Special Jury Award — Wikimedia Science Photo Contest 2025</strong>"Locations of Altered Articles in Ruwiki, a Clone of Russian Wikipedia. Focus on Ukraine and the Temporarily Occupied Territories" by <a href="https://www.trokhymovych.com/" target="_blank">Mykola Trokhymovych<Arrow /></a>, <span class="me">Oleksandr Kosovan</span>. <a href="https://blog.wikimedia.org.ua/2026/03/13/science-photo-contest-2025-results/" target="_blank">Results announcement<Arrow /></a> | <a href="https://commons.wikimedia.org/wiki/File:%D0%9B%D0%BE%D0%BA%D0%B0%D1%86%D1%96%D1%97_%D0%B7%D0%BC%D1%96%D0%BD%D0%B5%D0%BD%D0%B8%D1%85_%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%B9_%D0%BA%D0%BB%D0%BE%D0%BD%D1%83_%D1%80%D0%BE%D1%81%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%92%D1%96%D0%BA%D1%96%D0%BF%D0%B5%D0%B4%D1%96%D1%97.png" target="_blank">Image/work file<Arrow /></a></div>
           </li>
           <li>
             <div class="logo"><Image src={ucuLogo} alt="Ukrainian Catholic University" height={144} /></div>
@@ -47,7 +48,7 @@ import { articles, videos } from '../data/press';
                 <span class="date">{a.date}</span>
               </div>
               <h3>{a.title}</h3>
-              <p>{a.text}</p>
+              <p set:html={markAuthors(a.text)} />
               <div class="cover">
                 {typeof a.image.src === 'string'
                   ? <img src={a.image.src} alt={a.image.alt} loading="lazy" />

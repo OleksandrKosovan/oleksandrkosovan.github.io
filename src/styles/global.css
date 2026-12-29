@@ -14,6 +14,7 @@ html { scroll-padding-top: 88px; }
 body { background: #fff; color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.5; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.me { color: var(--accent); }
 h1, h2, h3, h4, h5, figcaption { text-wrap: balance; }
 h1, h2, h3, h4 { font-weight: 500; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

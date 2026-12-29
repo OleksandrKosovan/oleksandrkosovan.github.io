@@ -6,7 +6,7 @@ import Icon from '../../../components/Icon.astro';
 import Base from '../../../layouts/Base.astro';
 import { paperExtras, paperPages, type PaperLinkIcon, type PaperPage } from '../../../data/paper-pages';
 import { getPosts, postUrl } from '../../../lib/blog';
-import { absolute, arxivId, authorSites, linkAuthors, papers, plain, type Paper } from '../../../lib/papers';
+import { absolute, arxivId, authorSites, markAuthors, papers, plain, type Paper } from '../../../lib/papers';
 import { site } from '../../../site';
 
 export const getStaticPaths = () =>
@@ -121,7 +121,7 @@ const article = {
     )}
     <section id="cite">
       <div class="cite-head"><h2>{page ? 'How to cite' : 'BibTeX'}</h2>{paper.bibtex && <button type="button" class="btn btn--sm" data-copy-bibtex>Copy BibTeX</button>}</div>
-      {page && <p class="citation" set:html={linkAuthors(page.citation)} />}
+      {page && <p class="citation" set:html={markAuthors(page.citation)} />}
       {paper.bibtex ? <BibTeX code={paper.bibtex} /> : <p class="citation">Please cite the extended version of this paper.</p>}
     </section>
   </main>
@@ -132,7 +132,7 @@ const article = {
   .status { margin-bottom: 20px; font-size: 15px; font-weight: 540; color: var(--text-2); }
   h1 { margin-bottom: 28px; font-size: 54px; line-height: 1.12; }
   .authors { margin-bottom: 8px; font-size: 18px; line-height: 1.7; text-wrap: balance; }
-  .me { color: var(--accent); font-weight: 560; }
+  .authors .me { font-weight: 560; }
   .proceedings { margin-bottom: 32px; color: var(--text-3); }
   .cover { margin-bottom: 56px; }
   .cover img { display: block; width: 100%; height: auto; border-radius: 16px; background: #e8eaed; }

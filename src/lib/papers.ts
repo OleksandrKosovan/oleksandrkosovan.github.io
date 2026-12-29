@@ -90,11 +90,12 @@ export const paperByKey = (key: string) => {
 /** Personal sites of co-authors, linked wherever their name is shown */
 export const authorSites: Record<string, string> = { 'Mykola Trokhymovych': 'https://www.trokhymovych.com/' };
 
-/** Link co-authors in a citation (HTML), written as "Given Family" or "Family, G." */
-export const linkAuthors = (html: string) =>
-  Object.entries(authorSites).reduce((out, [name, url]) => {
+/** In a citation or text (HTML), color my name and link co-authors; names are written as "Given Family" or "Family, G." */
+export const markAuthors = (html: string) =>
+  [site.name, ...Object.keys(authorSites)].reduce((out, name) => {
     const [given, family] = name.split(' ');
-    return out.replace(new RegExp(`${name}|${family}, ${given[0]}\\.`, 'g'), (m) => `<a href="${url}" target="_blank">${m}${arrow}</a>`);
+    return out.replace(new RegExp(`${name}|${family}, ${given[0]}\\.`, 'g'), (m) =>
+      name === site.name ? `<span class="me">${m}</span>` : `<a href="${authorSites[name]}" target="_blank">${m}${arrow}</a>`);
   }, html);
 
 export const absolute = (url: string) => new URL(url, site.url).href;

@@ -4,7 +4,7 @@ import type { ImageMetadata } from 'astro';
 import Arrow from '../components/Arrow.astro';
 import Base from '../layouts/Base.astro';
 import { getPosts, postUrl } from '../lib/blog';
-import { linkAuthors, papers } from '../lib/papers';
+import { markAuthors, papers } from '../lib/papers';
 
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/papers/*', { eager: true });
 const image = (file: string) => {
@@ -32,7 +32,7 @@ const posts = await getPosts();
               : <div class="thumb thumb--badge"><span class="big">{big}</span><span class="small" set:html={small} /></div>}
             <div class="body">
               <h3 class="item-title"><a href={p.page}>{p.title}</a></h3>
-              <div class="citation" set:html={linkAuthors(p.fields.x_citation)} />
+              <div class="citation" set:html={markAuthors(p.fields.x_citation)} />
               {p.links.map((l, i) => <Fragment>{i > 0 && ' | '}<a class="item-link" href={l.url} target="_blank">{l.label}<Arrow /></a></Fragment>)}
               {post && <Fragment> | <a class="item-link" href={postUrl(post)}>Blog</a></Fragment>}
               {' '}<span class="dot">·</span> <a class="item-link" href={p.page}>Paper page →</a>
