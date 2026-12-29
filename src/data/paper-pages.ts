@@ -15,7 +15,8 @@ export interface PaperPage {
   proceedings: string;
   keywords: string[];
   links: { label: string; url: string; icon: PaperLinkIcon }[];
-  hero: { src: ImageMetadata; alt: string; caption: string };
+  /** On the home page card the image is shown whole; `crop` (object-position) fills the card with a part of it instead */
+  hero: { src: ImageMetadata; alt: string; caption: string; crop?: string };
   findings: { value: string; text: string }[];
   method: { title: string; text: string }[];
   figure?: { src: ImageMetadata; alt: string; caption: string };
@@ -31,6 +32,7 @@ export const paperExtras: Record<string, { hero?: PaperPage['hero']; links: { la
       src: waiterFpvSequences,
       alt: 'Grid of video frames t1 to t5 in three rows, thermal, small object and daylight, with a drone standing on a road marked by a green box and enlarged in the corner',
       caption: 'Representative Z-FPV-v1 sequences. Thermal low-light, small-object waiter-FPV, and daylight conditions are shown from top to bottom. Frames t₁–t₅ are sampled at one-second intervals. Best viewed zoomed in.',
+      crop: '10.2% 50%',
     },
     links: [{ label: 'Dataset', url: 'https://huggingface.co/datasets/ucu-autonomous-ugv/Z-FPV-v1' }],
   },

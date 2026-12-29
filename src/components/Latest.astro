@@ -11,7 +11,7 @@ const [paper] = papers;
 const [talk] = talks;
 const hero = paperPages[paper.key]?.hero ?? paperExtras[paper.key]?.hero;
 const logo = paper.fields.x_image;
-const sizes = '(max-width: 760px) 100vw, 552px';
+const sizes = '(max-width: 760px) 100vw, 360px';
 
 const cards = [
   {
@@ -19,8 +19,8 @@ const cards = [
     all: { label: 'All publications', href: '/research/' },
     href: paper.page,
     image: hero ? { src: hero.src, alt: hero.alt } : logo ? { src: paperImage(logo), alt: paper.fields.x_imagealt ?? '' } : undefined,
-    whole: '#fff',
-    position: undefined,
+    whole: hero?.crop ? undefined : '#fff',
+    position: hero?.crop,
     icon: 'publications' as const,
     date: paper.year,
     title: paper.title,
@@ -46,7 +46,7 @@ const cards = [
       <div class="head"><h2>{c.label}</h2><a class="item-link" href={c.all.href}>{c.all.label} →</a></div>
       <a class="card" href={c.href}>
         <div class:list={['visual', c.whole && 'visual--whole']} style={c.image && c.whole && `background: ${c.whole}`}>
-          {c.image ? <Image src={c.image.src} alt={c.image.alt} widths={[400, 700, 1104]} sizes={sizes} style={c.position && `object-position: ${c.position}`} /> : <Icon name={c.icon} />}
+          {c.image ? <Image src={c.image.src} alt={c.image.alt} widths={[400, 700, 1050, 1400]} sizes={sizes} style={c.position && `object-position: ${c.position}`} /> : <Icon name={c.icon} />}
         </div>
         <div class="body">
           <div class="date">{c.date}</div>
@@ -59,21 +59,23 @@ const cards = [
 </section>
 
 <style>
-  .latest { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1224px; margin: 0 auto; padding: 0 48px 96px; }
+  .latest { display: flex; flex-direction: column; gap: 40px; max-width: 1224px; margin: 0 auto; padding: 0 48px 96px; }
   .item { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
   h2 { font-size: 22px; line-height: 1.25; }
-  .card { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; color: var(--text); transition: border-color .15s ease; }
+  .card { display: grid; grid-template-columns: 300px 1fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; color: var(--text); transition: border-color .15s ease; }
   .card:hover { border-color: var(--accent); text-decoration: none; }
-  .visual { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line); background: var(--accent-soft); color: var(--accent); }
+  .visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: 200px; background: var(--accent-soft); color: var(--accent); }
   .visual img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
   .visual--whole img { object-fit: contain; }
-  .body { display: flex; flex-direction: column; gap: 10px; padding: 24px 28px; }
+  .body { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px 28px; }
   .date { font-size: 14px; color: var(--text-3); }
   h3 { font-size: 22px; line-height: 1.25; }
   .place { color: var(--text-2); }
   @media (max-width: 760px) {
-    .latest { grid-template-columns: 1fr; gap: 40px; padding: 0 20px 64px; }
+    .latest { padding: 0 20px 64px; }
+    .card { grid-template-columns: 1fr; }
+    .visual { min-height: 140px; aspect-ratio: 3 / 2; }
     .body { padding: 20px; }
   }
 </style>
