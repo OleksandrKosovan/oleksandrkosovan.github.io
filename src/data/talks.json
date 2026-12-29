@@ -85,6 +85,11 @@
   {
     "date": "September 19, 2025",
     "title": "Characterizing Knowledge Manipulation in a Russian Wikipedia Fork",
+    "photo": {
+      "file": "rwfork-map-ukraine.jpg",
+      "alt": "Map of altered Ruwiki articles, with an enlarged view of Ukraine",
+      "position": "0% 0%"
+    },
     "event": "Center for Urban History of East Central Europe",
     "links": [
       {
