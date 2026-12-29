@@ -18,7 +18,7 @@ const extra = paperExtras[paper.key];
 const hero = page?.hero ?? extra?.hero;
 const f = paper.fields;
 const icon = (label: string): PaperLinkIcon | undefined =>
-  /^(paper|full text)/i.test(label) ? 'paper' : /^arxiv/i.test(label) ? 'arxiv' : /^poster/i.test(label) ? 'poster' : /^code/i.test(label) ? 'code' : undefined;
+  /^(paper|full text)/i.test(label) ? 'paper' : /^arxiv/i.test(label) ? 'arxiv' : /^poster/i.test(label) ? 'poster' : /^code/i.test(label) ? 'code' : /^dataset/i.test(label) ? 'dataset' : undefined;
 const links: { label: string; url: string; icon?: PaperLinkIcon }[] = 
   page?.links ?? [...paper.links, ...(extra?.links ?? [])].map((l) => ({ ...l, icon: icon(l.label) }));
 const inVenue = Boolean(f.journal ?? f.booktitle);

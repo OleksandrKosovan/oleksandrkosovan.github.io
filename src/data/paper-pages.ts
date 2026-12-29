@@ -24,7 +24,10 @@ export interface PaperPage {
 }
 
 /** Additions to a paper page made from papers.bib (abstract, links, BibTeX), keyed the same way. */
-export const paperExtras: Record<string, { hero: PaperPage['hero']; links: { label: string; url: string }[]; section?: { title: string; text: string; image: { src: ImageMetadata; alt: string } } }> = {
+export const paperExtras: Record<string, { hero?: PaperPage['hero']; links: { label: string; url: string }[]; section?: { title: string; text: string; image: { src: ImageMetadata; alt: string } } }> = {
+  waiterfpv: {
+    links: [{ label: 'Dataset', url: 'https://huggingface.co/datasets/ucu-autonomous-ugv/Z-FPV-v1' }],
+  },
   hiddenpersuasion: {
     hero: {
       src: hiddenPersuasionSketch,
