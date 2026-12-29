@@ -11,7 +11,8 @@ interface Talk {
   title: string;
   event: string;
   links: { label: string; url: string }[];
-  photo?: { file: string; alt: string; position: string };
+  /** `position` sets the crop. With `background` the image is shown whole, on that color. */
+  photo?: { file: string; alt: string; position?: string; background?: string };
 }
 const talks: Talk[] = data;
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/talks/*', { eager: true });
@@ -35,8 +36,8 @@ const image = (file: string) => {
       {talks.map((t) => (
         <article>
           {t.photo ? (
-            <div class="visual visual--photo">
-              <Image src={image(t.photo.file)} alt={t.photo.alt} widths={[400, 700, 1050]} sizes="(max-width: 760px) 100vw, 360px" style={`object-position: ${t.photo.position}`} />
+            <div class:list={['visual', 'visual--photo', t.photo.background && 'visual--whole']} style={t.photo.background && `background: ${t.photo.background}`}>
+              <Image src={image(t.photo.file)} alt={t.photo.alt} widths={[400, 700, 1050]} sizes="(max-width: 760px) 100vw, 360px" style={t.photo.position && `object-position: ${t.photo.position}`} />
             </div>
           ) : (
             <div class="visual"><Icon name="mic" /><span>Photo or visual · min 300×200</span></div>
@@ -60,6 +61,7 @@ const image = (file: string) => {
   .visual span { opacity: .75; }
   .visual--photo { position: relative; }
   .visual--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .visual--whole img { object-fit: contain; }
   .body { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px 28px; }
   .date { font-size: 14px; color: var(--text-3); }
   .title { font-size: 22px; line-height: 1.25; }
