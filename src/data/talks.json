@@ -55,6 +55,11 @@
   {
     "date": "November 15, 2025",
     "title": "Characteristics of the alternative to the Russian Wikipedia (in Ukrainian)",
+    "photo": {
+      "file": "russian-wikipedia-alternative.jpg",
+      "alt": "Title slide of the talk in Ukrainian, with a map of Ukraine and the list of authors",
+      "background": "#152134"
+    },
     "event": "Wikimedia Ukraine, Scientific Conference 2025",
     "links": [
       {
