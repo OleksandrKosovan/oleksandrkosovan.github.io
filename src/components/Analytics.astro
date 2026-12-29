@@ -1,0 +1,60 @@
+---
+import { site } from '../site';
+---
+<div class="consent" data-consent hidden role="region" aria-label="Cookie consent">
+  <p>This site uses Google Analytics cookies to count visits. They are set only if you agree.</p>
+  <div class="actions">
+    <button type="button" class="btn btn--sm" data-consent-set="denied">Decline</button>
+    <button type="button" class="btn btn--sm btn--dark" data-consent-set="granted">Accept</button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ gaId: site.gaId, host: new URL(site.url).host }}>
+  (() => {
+    const KEY = 'analytics-consent';
+    const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const banner = document.querySelector('[data-consent]');
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    // Google Consent Mode v2: everything is denied until the visitor agrees.
+    window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    if (read() === 'granted') window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    window.gtag('js', new Date());
+    window.gtag('config', gaId);
+
+    // Local previews must not end up in the statistics of the live site.
+    if (location.host === host) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+      document.head.append(s);
+    }
+
+    banner.hidden = read() !== null;
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('a, button');
+      if (!el) return;
+      if (el.matches('[data-consent-open]')) banner.hidden = false;
+      const choice = el.dataset.consentSet;
+      if (choice) {
+        try { localStorage.setItem(KEY, choice); } catch { /* private mode: ask again next time */ }
+        window.gtag('consent', 'update', { analytics_storage: choice });
+        banner.hidden = true;
+      }
+      const url = el.href || '';
+      if (el.dataset.track === 'contact') window.gtag('event', 'contact_click', { link_url: url });
+      else if (/^https?:\/\/(www\.)?arxiv\.org\//.test(url)) window.gtag('event', 'arxiv_click', { link_url: url });
+      else if (/^https?:\/\/doi\.org\//.test(url)) window.gtag('event', 'doi_click', { link_url: url });
+      else if (/\.pdf([?#]|$)/i.test(url)) window.gtag('event', 'pdf_click', { link_url: url });
+      else if (el.matches('[data-copy-bibtex]')) window.gtag('event', 'bibtex_copy', { page_path: location.pathname });
+    });
+  })();
+</script>
+
+<style>
+  .consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; max-width: 760px; margin: 0 auto; padding: 14px 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 4px 20px rgb(32 33 36 / .12); font-size: 15px; color: var(--text-2); }
+  .consent[hidden] { display: none; }
+  p { flex: 1 1 320px; }
+  .actions { display: flex; gap: 10px; }
+</style>

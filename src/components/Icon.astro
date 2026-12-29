@@ -1,0 +1,5 @@
+---
+import { icons, type IconName } from '../data/icons';
+interface Props { name: IconName }
+---
+<Fragment set:html={icons[Astro.props.name]} />

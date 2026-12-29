@@ -1,0 +1,175 @@
+% Single source for the Research page, paper pages, llms.txt and llms-full.txt. Newest entries first.
+% Standard BibTeX fields are what visitors copy. Fields starting with x_ are for the site only:
+%   x_citation  citation text shown on the Research page (HTML)
+%   x_image     file in src/assets/papers/, with x_imagealt; or x_badge = {Big text | small text} when there is no image
+%   x_links     one link per line: Label -> URL
+%   x_abstract  the published abstract, word for word; shown on the paper page and in llms-full.txt
+%   x_workshop  {true} for a workshop version that should not be cited on its own: hides BibTeX
+% Every paper gets a page with its abstract, links and BibTeX. An entry with the same key in
+% src/data/paper-pages.ts replaces it with a full page (summary, findings, method, coverage).
+
+@inproceedings{waiterfpv,
+  title     = {Seeing the Unseen: Toward Vision-Based Detection of Waiter FPV Drones},
+  author    = {Prytula, Y. and Kosovan, Oleksandr},
+  booktitle = {Proc. SPIE 14290, Artificial Intelligence for Security and Defence Applications IV},
+  pages     = {1429002},
+  year      = {2026},
+  doi       = {10.1117/12.3116639},
+  x_citation = {Prytula, Y., &amp; Kosovan, O. (2026). Seeing the unseen: toward vision-based detection of waiter FPV drones. <em>Proc. SPIE 14290, Artificial Intelligence for Security and Defence Applications IV</em>, 1429002.},
+  x_image    = {spie.png},
+  x_imagealt = {SPIE},
+  x_abstract = {During the Russo-Ukrainian War, the massive use of first-person view (FPV) drones and the rapid emergence of numerous system variants, particularly “waiter” FPVs that are flown to a location, landed, and left to wait for a target, has introduced a new battlefield threat, especially for logistics convoys, medical evacuation, command vehicles, and personnel rotations. Existing detection approaches primarily focus on active or airborne threats, which are generally easier to identify due to their higher contrast, visibility, and acoustic signature. In contrast, “waiter” FPVs are substantially harder to detect, especially at night. In this work, we present an initial dataset curated from publicly available battlefield footage and study key challenges related to visibility, camouflage, and environmental conditions. The proposed direction aims to support safer reconnaissance by enabling vision-based detection while reducing human involvement.},
+  x_links    = {
+    Paper -> https://doi.org/10.1117/12.3116639
+  }
+}
+
+@misc{slamlowlight,
+  title         = {SLAM in Low-Light Environments: Project Report},
+  author        = {Basystyi, O. and Stasyshyn, A. and Kosovan, Oleksandr and Prytula, Y.},
+  year          = {2026},
+  eprint        = {2607.17699},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2607.17699},
+  x_citation = {Basystyi, O., Stasyshyn, A., Kosovan, O., &amp; Prytula, Y. (2026). SLAM in Low-Light Environments: Project Report. <em>arXiv preprint arXiv:2607.17699</em>.},
+  x_image    = {arxiv.png},
+  x_imagealt = {arXiv},
+  x_abstract = {Simultaneous localization and mapping (SLAM) is one of the fundamental problems in robotics, as it enables autonomous operations in real-world scenarios. Under low illumination, reduced contrast, sensor noise, and motion blur degrade both feature extraction and feature matching, while compensating with LiDAR, depth, or thermal sensors raises cost, power draw, and integration complexity. Existing benchmarks remain dominated by well-lit indoor or daylight sequences, leaving open how far SLAM with standard RGB cameras can be pushed in the dark. We benchmark six systems spanning the feature-based, direct, filter-based, and learning-based paradigms - ORB-SLAM3, DSO, Kimera-VIO, OpenVINS, DPVO, and DPV-SLAM - on five LaMARia sequences of varying difficulty and illumination, reporting absolute and relative pose error alongside control-point recall. Kimera-VIO is the only system to track all five sequences to completion, combining the lowest relative pose error with steadily growing absolute error due to the absence of loop closure; DPVO and DPV-SLAM never lose tracking but incur absolute errors of roughly 100 m under low light; and the classical monocular pipelines (ORB-SLAM3, DSO) together with the filter-based OpenVINS fail outright or diverge on most of the harder and low-light sequences. The results suggest that RGB-only SLAM maintains stable low-light tracking only when both inertial fusion and global optimization are present. Closing the remaining gap will likely require low-light-specific learned front-ends or a return to complementary sensing.},
+  x_links    = {
+    Arxiv -> https://arxiv.org/abs/2607.17699
+  }
+}
+
+@inproceedings{rlcua,
+  title         = {Reinforcement Learning for Computer-Use Agents with Autonomous Evaluation},
+  author        = {Sumyk, Marta and Kosovan, Oleksandr},
+  booktitle     = {GLOW Workshop @ IJCAI-ECAI 2026 (Bremen)},
+  year          = {2026},
+  eprint        = {2606.24515},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2606.24515},
+  x_citation = {Sumyk, M., &amp; Kosovan, O. (2026). Reinforcement Learning for Computer-Use Agents with Autonomous Evaluation. <em>GLOW Workshop @ IJCAI-ECAI 2026 (Bremen)</em>},
+  x_image    = {glow-ijcai-2026.png},
+  x_imagealt = {GLOW Workshop @ IJCAI-ECAI 2026},
+  x_abstract = {Computer-Use Agents (CUAs) execute high-level user goals by perceiving and acting directly within graphical user interfaces. However, reinforcement learning for CUAs remains difficult because open-ended desktop environments rarely provide scalable, machine-readable reward signals: task success is often visually grounded and hard to specify with handcrafted reward functions or dense manual labels. We propose an RL fine-tuning framework that uses autonomous vision-language evaluation as a scalable supervision signal for GUI agents. Given a final screenshot and the original instruction, a Vision-Language Model judges task completion and provides terminal feedback without task-specific heuristics or manual labels during policy optimization. Because autonomous evaluators are imperfect, we model their feedback as a noisy binary reward channel and derive a noise-corrected reward estimator for Proximal Policy Optimization. Experiments across macOSWorld, Windows Agent Arena, and OSWorld show that corrected evaluator rewards outperform both zero-shot baselines and raw evaluator rewards, improving success rates by an average of 12.6 percentage points over zero-shot performance and 5.1 points over raw evaluator fine-tuning. These results suggest that autonomous evaluation can serve as a practical reward signal for RL in GUI environments when evaluator noise is explicitly modeled and corrected.},
+  x_links    = {
+    Arxiv -> https://arxiv.org/abs/2606.24515
+    GLOW Workshop -> https://glow-ijcai-2026.github.io/glow-ijcai-2026/
+  }
+}
+
+@inproceedings{cuaaudit,
+  title         = {CUAAudit: Meta-Evaluation of Vision-Language Models as Auditors of Autonomous Computer-Use Agents},
+  author        = {Sumyk, Marta and Kosovan, Oleksandr},
+  booktitle     = {HEAL @ CHI 2026 Workshop on Human-centered Evaluation and Auditing of Language Models},
+  year          = {2025},
+  eprint        = {2603.10577},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2603.10577},
+  x_citation = {Sumyk, M., &amp; Kosovan, O. (2025). CUAAudit: Meta-Evaluation of Vision-Language Models as Auditors of Autonomous Computer-Use Agents. <em>HEAL @ CHI 2026 Workshop on Human-centered Evaluation and Auditing of Language Models</em>},
+  x_image    = {heal-workshop.png},
+  x_imagealt = {HEAL CHI 2026 Workshop},
+  x_abstract = {Computer-Use Agents (CUAs) are emerging as a new paradigm in human-computer interaction, enabling autonomous execution of tasks in desktop environment by perceiving high-level natural-language instructions. As such agents become increasingly capable and are deployed across diverse desktop environments, evaluating their behavior in a scalable and reliable manner becomes a critical challenge. Existing evaluation pipelines rely on static benchmarks, rule-based success checks, or manual inspection, which are brittle, costly, and poorly aligned with real-world usage. In this work, we study Vision-Language Models (VLMs) as autonomous auditors for assessing CUA task completion directly from observable interactions and conduct a large-scale meta-evaluation of five VLMs that judge task success given a natural-language instruction and the final environment state. Our evaluation spans three widely used CUA benchmarks across macOS, Windows, and Linux environments and analyzes auditor behavior along three complementary dimensions: accuracy, calibration of confidence estimates, and inter-model agreement. We find that while state-of-the-art VLMs achieve strong accuracy and calibration, all auditors exhibit notable performance degradation in more complex or heterogeneous environments, and even high-performing models show significant disagreement in their judgments. These results expose fundamental limitations of current model-based auditing approaches and highlight the need to explicitly account for evaluator reliability, uncertainty, and variance when deploying autonomous CUAs in real-world settings.},
+  x_links    = {
+    Arxiv -> https://arxiv.org/abs/2603.10577
+    Poster -> /pdf/CHI26_workshop_poster.pdf
+    HEAL Workshop -> https://heal-workshop.github.io/#accepted
+  }
+}
+
+@inproceedings{arewedoneyet,
+  title         = {"Are We Done Yet?": A Vision-Based Judge for Autonomous Task Completion of Computer Use Agents},
+  author        = {Sumyk, Marta and Kosovan, Oleksandr},
+  booktitle     = {Proceedings of AAAI 2026 Workshop on Trust and Control in Agentic AI (TrustAgent)},
+  year          = {2025},
+  eprint        = {2511.20067},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2511.20067},
+  x_citation = {Sumyk, M., &amp; Kosovan, O. (2025). “Are We Done Yet?”: A Vision-Based Judge for Autonomous Task Completion of Computer Use Agents. <em>Proceedings of AAAI 2026 Workshop on Trust and Control in Agentic AI (TrustAgent)</em>},
+  x_image    = {aaai26.png},
+  x_imagealt = {AAAI26 Cover},
+  x_abstract = {Computer Use Agents (CUAs) are designed to autonomously operate digital interfaces, yet they often fail to reliably determine whether a given task has been completed. We present an autonomous evaluation and feedback framework that uses vision-language models to assess task completion directly from screenshots and task descriptions. Our dataset covers 42 built-in macOS applications and 1,260 human-labeled tasks across a wide range of scenarios. Our framework achieves up to 73 percent accuracy in task success detection and yields an average relative improvement of 27 percent in overall task success when evaluator feedback is applied. These results show that vision-based evaluation can serve as an effective feedback mechanism that improves the reliability and self-correction of autonomous computer-use agents.},
+  x_links    = {
+    Arxiv -> https://arxiv.org/abs/2511.20067
+    Poster -> /pdf/poster-aaai.pdf
+    TrustAgent Workshop -> https://trustagenticai.github.io/AAAI2026/paper.html
+  }
+}
+
+@article{rwfork,
+  title   = {Characterizing Knowledge Manipulation in a Russian Wikipedia Fork},
+  author  = {Trokhymovych, Mykola and Kosovan, Oleksandr and Forrester, Nathan
+             and Arag{\'o}n, Pablo and Saez-Trumper, Diego and Baeza-Yates, Ricardo},
+  journal = {Proceedings of the International AAAI Conference on Web and Social Media},
+  volume  = {19},
+  number  = {1},
+  pages   = {1924--1936},
+  year    = {2025},
+  month   = {Jun.},
+  doi     = {10.1609/icwsm.v19i1.35910},
+  url     = {https://ojs.aaai.org/index.php/ICWSM/article/view/35910},
+  x_eprint   = {2504.10663},
+  x_abstract = {Wikipedia is powered by MediaWiki, a free and open-source software that is also the infrastructure for many other wiki-based online encyclopedias. These include the recently launched website Ruwiki, which has copied and modified the original Russian Wikipedia content to conform to Russian law. To identify practices and narratives that could be associated with different forms of knowledge manipulation, this article presents an in-depth analysis of this Russian Wikipedia fork. We propose a methodology to characterize the main changes with respect to the original version. The foundation of this study is a comprehensive comparative analysis of more than 1.9M articles from Russian Wikipedia and its fork. Using meta-information and geographical, temporal, categorical, and textual features, we explore the changes made by Ruwiki editors. Furthermore, we present a classification of the main topics of knowledge manipulation in this fork, including a numerical estimation of their scope. This research not only sheds light on significant changes within Ruwiki, but also provides a methodology that could be applied to analyze other Wikipedia forks and similar collaborative projects.},
+  x_citation = {Trokhymovych, M., Kosovan, O., Forrester, N., Aragón, P., Saez-Trumper, D., &amp; Baeza-Yates, R. (2025). Characterizing Knowledge Manipulation in a Russian Wikipedia Fork. <em>Proceedings of the International AAAI Conference on Web and Social Media</em>, 19(1), 1924-1936.},
+  x_image    = {icwsm25.jpg},
+  x_imagealt = {Journal of Digital Science Cover},
+  x_links    = {
+    Paper -> https://doi.org/10.1609/icwsm.v19i1.35910
+  }
+}
+
+@inproceedings{hiddenpersuasion,
+  title     = {Hidden Persuasion: Detecting Manipulative Narratives on Social Media During the 2022 Russian Invasion of Ukraine},
+  author    = {Akhynko, Kateryna and Kosovan, Oleksandr and Trokhymovych, Mykola},
+  booktitle = {Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025)},
+  pages     = {194--202},
+  address   = {Vienna, Austria (online)},
+  publisher = {Association for Computational Linguistics},
+  year      = {2025},
+  doi       = {10.18653/v1/2025.unlp-1.19},
+  x_citation = {Kateryna Akhynko, Oleksandr Kosovan, and Mykola Trokhymovych. 2025. Hidden Persuasion: Detecting Manipulative Narratives on Social Media During the 2022 Russian Invasion of Ukraine. <em>In Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025)</em>, pages 194–202, Vienna, Austria (online). Association for Computational Linguistics.},
+  x_image    = {unlp-2025.png},
+  x_imagealt = {Journal of Digital Science Cover},
+  x_abstract = {This paper presents one of the top-performing solutions to the UNLP 2025 Shared Task on Detecting Manipulation in Social Media. The task focuses on detecting and classifying rhetorical and stylistic manipulation techniques used to influence Ukrainian Telegram users. For the classification subtask, we fine-tuned the Gemma 2 language model with LoRA adapters and applied a second-level classifier leveraging meta-features and threshold optimization. For span detection, we employed an XLM-RoBERTa model trained for multi-target, including token binary classification. Our approach achieved 2nd place in classification and 3rd place in span detection.},
+  x_links    = {
+    Paper -> https://doi.org/10.18653/v1/2025.unlp-1.19
+  }
+}
+
+@incollection{salesforecasting,
+  title     = {Complex Comparison of Statistical and Econometrics Methods for Sales Forecasting},
+  author    = {Kosovan, Oleksandr and Datsko, M.},
+  editor    = {Silhavy, R. and Silhavy, P.},
+  booktitle = {Data Analytics in System Engineering. CoMeSySo 2023},
+  series    = {Lecture Notes in Networks and Systems},
+  volume    = {935},
+  publisher = {Springer, Cham},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-54820-8_27},
+  x_citation = {Kosovan, O., Datsko, M. (2024). Complex Comparison of Statistical and Econometrics Methods for Sales Forecasting. In: Silhavy, R., Silhavy, P. (eds) Data Analytics in System Engineering. CoMeSySo 2023. Lecture Notes in Networks and Systems, vol 935. Springer, Cham.},
+  x_image    = {journal-1.jpg},
+  x_imagealt = {Journal of Digital Science Cover},
+  x_abstract = {Sales forecasting holds substantial significance in shaping decision-making processes in the retail industry. This study investigates the contemporary landscape of sales forecasting methods, aiming to provide empirical insights into the performance of various statistical and econometric models. By rigorously evaluating these models across diverse datasets, we identify stable methods that consistently demonstrate reliable predictive capabilities. Our research contributes to the field by offering baseline models that can furnish trustworthy forecasts, guiding practical applications and future research efforts. The paper details the study’s methodology, results, and discussions, enabling a comprehensive understanding of the strengths, limitations, and implications of the evaluated forecasting methods.},
+  x_links    = {
+    Paper -> https://doi.org/10.1007/978-3-031-54820-8_27
+  }
+}
+
+@incollection{geodd,
+  title     = {GeoDD: End-to-End Spatial Data De-duplication System},
+  author    = {Trokhymovych, Mykola and Kosovan, Oleksandr},
+  editor    = {Silhavy, R. and Silhavy, P. and Prokopova, Z.},
+  booktitle = {Data Science and Algorithms in Systems. CoMeSySo 2022},
+  series    = {Lecture Notes in Networks and Systems},
+  volume    = {597},
+  publisher = {Springer, Cham},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-21438-7_60},
+  x_citation = {Trokhymovych, M., Kosovan, O. (2023). GeoDD: End-to-End Spatial Data De-duplication System. In: Silhavy, R., Silhavy, P., Prokopova, Z. (eds) Data Science and Algorithms in Systems. CoMeSySo 2022. Lecture Notes in Networks and Systems, vol 597. Springer, Cham.},
+  x_image    = {journal-2.jpg},
+  x_imagealt = {Journal of Digital Science Cover},
+  x_abstract = {People generate vast amounts of data that can be used for analytics, data-driven decision-making, and forecasting. However, to extract value from data, we need to apply specific methods of cleaning and prepossessing it. In this paper, we observe the problem of geospatial data de-duplication, propose and implement end-to-end solutions for social-media-based data de-duplication. We apply advanced geospatial, natural language processing, and classical machine learning methods for our solution. Our tool shows high competitiveness in observed competition and can process a vast amount of data with limited computational resources.},
+  x_links    = {
+    Paper -> https://doi.org/10.1007/978-3-031-21438-7_60
+  }
+}

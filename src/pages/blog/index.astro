@@ -1,0 +1,91 @@
+---
+import Icon from '../../components/Icon.astro';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts, postUrl, readingTime } from '../../lib/blog';
+
+const posts = await getPosts();
+const filters = [
+  { id: 'all', label: 'All' },
+  { id: 'essays', label: 'Essays' },
+  { id: 'reviews', label: 'Reviews' },
+  { id: 'notes', label: 'Notes' },
+];
+---
+<Base
+  title="Blog – Oleksandr Kosovan"
+  description="Essays, paper reviews and short notes by Oleksandr Kosovan on AI, information manipulation and evidence-based research."
+  keywords={['blog', 'essays']}
+>
+  <main class="page">
+    <div class="page-head page-head--lead">
+      <h1 class="page-title">Blog</h1>
+      <p class="page-lead">Essays, paper reviews and short notes on AI, information manipulation and evidence-based research.</p>
+      {posts.length > 0 && (
+        <nav class="chips filters" aria-label="Filter posts">
+          {filters.map((f) => <a class="chip" href={`#${f.id}`} aria-current={f.id === 'all' ? 'true' : undefined}>{f.label}</a>)}
+        </nav>
+      )}
+    </div>
+    {posts.length > 0 ? (
+      <div class="posts">
+        {posts.map((p) => (
+          <article data-type={`${p.data.type.toLowerCase()}s`}>
+            <div class="meta"><div class="type">{p.data.type}</div><div>{formatDate(p.data.date)}</div><div>{readingTime(p)} min read</div></div>
+            <div class="body">
+              <h2><a href={postUrl(p)}>{p.data.title}</a></h2>
+              <p>{p.data.description}</p>
+              <a class="read" href={postUrl(p)}>Read {p.data.type.toLowerCase()} →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="empty">
+        <div class="badge"><Icon name="empty" /></div>
+        <h2>No posts yet</h2>
+        <p>The first essays and paper reviews are in preparation. Meanwhile, see the publications and talks.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/research/">Publications</a><a class="btn" href="/talks/">Talks</a></div>
+      </div>
+    )}
+  </main>
+</Base>
+
+<script>
+  const chips = document.querySelectorAll<HTMLAnchorElement>('.filters a');
+  const apply = () => {
+    const wanted = [...chips].find((c) => c.hash === location.hash)?.hash.slice(1) ?? 'all';
+    chips.forEach((c) => (c.hash === `#${wanted}` ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current')));
+    document.querySelectorAll<HTMLElement>('[data-type]').forEach((a) => (a.hidden = wanted !== 'all' && a.dataset.type !== wanted));
+  };
+  if (chips.length) {
+    addEventListener('hashchange', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .filters { margin-top: 28px; }
+  .posts { border-bottom: 1px solid var(--line); }
+  article { display: flex; flex-wrap: wrap; gap: 8px 48px; padding: 32px 0; border-top: 1px solid var(--line); }
+  article[hidden] { display: none; }
+  .meta { flex: 0 0 180px; font-size: 15px; line-height: 1.6; color: var(--text-3); }
+  .type { font-weight: 540; color: var(--accent); }
+  .body { flex: 1 1 560px; min-width: 0; }
+  h2 { font-size: 28px; line-height: 1.25; }
+  .body h2 { margin-bottom: 10px; }
+  .body h2 a { color: var(--text); text-decoration: none; }
+  .body p { margin-bottom: 12px; max-width: 70ch; font-size: 17px; line-height: 1.6; color: var(--text-2); }
+  .read { font-size: 15px; font-weight: 540; }
+  .read:hover { text-decoration: none; }
+  .empty { padding: 96px 24px; border-top: 1px solid var(--line); text-align: center; }
+  .badge { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 999px; background: var(--accent-soft); }
+  .empty h2 { margin-bottom: 12px; }
+  .empty p { max-width: 52ch; margin: 0 auto; font-size: 17px; line-height: 1.6; color: var(--text-2); text-wrap: balance; }
+  .empty .btn-row { margin-top: 28px; }
+  @media (max-width: 760px) {
+    .empty { padding: 56px 0; }
+    .meta { flex-basis: 100%; display: flex; gap: 12px; }
+    .body { flex-basis: 100%; }
+    h2 { font-size: 23px; }
+  }
+</style>

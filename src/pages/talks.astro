@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import Arrow from '../components/Arrow.astro';
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { talkImage } from '../lib/images';
+import { talks } from '../lib/talks';
+---
+<Base
+  title="Talks – Oleksandr Kosovan"
+  description="Talks, lectures and panel discussions by Oleksandr Kosovan on AI, digital humanities, research ethics and Wikipedia forks, with slides and recordings."
+  keywords={['talks', 'lectures']}
+>
+  <main class="page">
+    <div class="page-head page-head--lead">
+      <h1 class="page-title">Talks</h1>
+      <p class="page-lead">Talks, lectures and panel discussions, with slides and recordings where available.</p>
+    </div>
+    <section id="talks">
+      {talks.map((t) => (
+        <article>
+          {t.photo ? (
+            <div class:list={['visual', 'visual--photo', t.photo.background && 'visual--whole']} style={t.photo.background && `background: ${t.photo.background}`}>
+              <Image src={talkImage(t.photo.file)} alt={t.photo.alt} widths={[400, 700, 1050]} sizes="(max-width: 760px) 100vw, 360px" style={t.photo.position && `object-position: ${t.photo.position}`} />
+            </div>
+          ) : (
+            <div class="visual"><Icon name="mic" /><span>Photo or visual · min 300×200</span></div>
+          )}
+          <div class="body">
+            <div class="date">{t.date}</div>
+            <h2 class="title">{t.title}</h2>
+            <div class="event">{t.event}</div>
+            <div class="links">{t.links.map((l) => <a href={l.url} target="_blank">{l.label}<Arrow /></a>)}</div>
+          </div>
+        </article>
+      ))}
+    </section>
+  </main>
+</Base>
+
+<style>
+  #talks { display: flex; flex-direction: column; gap: 20px; }
+  article { display: grid; grid-template-columns: 300px 1fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+  .visual { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 200px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 540; }
+  .visual span { opacity: .75; }
+  .visual--photo { position: relative; }
+  .visual--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .visual--whole img { object-fit: contain; }
+  .body { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px 28px; }
+  .date { font-size: 14px; color: var(--text-3); }
+  .title { font-size: 22px; line-height: 1.25; }
+  .event { color: var(--text-2); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .links a { display: inline-flex; align-items: center; min-height: 34px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); font-size: 14px; font-weight: 540; transition: border-color .15s ease, color .15s ease; }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  @media (max-width: 760px) {
+    article { grid-template-columns: 1fr; }
+    .visual { min-height: 140px; }
+    .visual--photo { aspect-ratio: 3 / 2; }
+    .body { padding: 20px; }
+  }
+</style>

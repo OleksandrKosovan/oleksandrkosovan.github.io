@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Arrow from '../components/Arrow.astro';
+import Base from '../layouts/Base.astro';
+import { getPosts, postUrl } from '../lib/blog';
+import { paperImage } from '../lib/images';
+import { markAuthors, papers } from '../lib/papers';
+
+const posts = await getPosts();
+---
+<Base
+  title="Research – Oleksandr Kosovan"
+  description="Publications by Oleksandr Kosovan on information manipulation, evaluation of computer-use agents, computer vision, SLAM and sales forecasting."
+  keywords={['publications', 'research papers']}
+>
+  <main class="page">
+    <div class="page-head page-head--lead"><h1 class="page-title">Research</h1></div>
+    <section id="publications" class="ruled">
+      {papers.map((p) => {
+        const [big, small] = (p.fields.x_badge ?? '').split(/\s*\|\s*/);
+        const post = posts.find((post) => post.data.papers.includes(p.key));
+        return (
+          <article>
+            {p.fields.x_image
+              ? <div class="thumb"><Image src={paperImage(p.fields.x_image)} alt={p.fields.x_imagealt ?? ''} width={224} height={280} fit="cover" /></div>
+              : <div class="thumb thumb--badge"><span class="big">{big}</span><span class="small" set:html={small} /></div>}
+            <div class="body">
+              <h3 class="item-title"><a href={p.page}>{p.title}</a></h3>
+              <div class="citation" set:html={markAuthors(p.fields.x_citation)} />
+              {p.links.map((l, i) => <Fragment>{i > 0 && ' | '}<a class="item-link" href={l.url} target="_blank">{l.label}<Arrow /></a></Fragment>)}
+              {post && <Fragment> | <a class="item-link" href={postUrl(post)}>Blog</a></Fragment>}
+              {' '}<span class="dot">·</span> <a class="item-link" href={p.page}>Paper page →</a>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  </main>
+</Base>
+
+<style>
+  #publications { border-top: 0; }
+  article:first-child { padding-top: 0; border-top: 0; }
+  article { display: flex; flex-wrap: wrap; gap: 24px; }
+  .thumb { flex: 0 0 112px; width: 112px; height: 140px; border-radius: 10px; overflow: hidden; background: #e8eaed; }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+  .thumb--badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--accent-soft); color: var(--accent); text-align: center; }
+  .big { font-size: 22px; font-weight: 600; }
+  .small { font-size: 12px; font-weight: 540; line-height: 1.3; color: var(--text-2); }
+  .body { flex: 1 1 420px; min-width: 0; }
+  h3 a, h3 a:hover { color: var(--text); text-decoration: none; }
+  .citation { margin-bottom: 12px; color: var(--text-2); }
+  .dot { color: var(--line-strong); }
+  @media (max-width: 760px) {
+    article { flex-wrap: nowrap; gap: 16px; }
+    .thumb { flex-basis: 80px; width: 80px; height: 100px; }
+    .body { flex: 1 1 0; overflow-wrap: anywhere; }
+    .item-title { font-size: 19px; }
+  }
+</style>
