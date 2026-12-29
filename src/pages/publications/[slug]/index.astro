@@ -71,7 +71,7 @@ const article = {
       <div class="btn-row">
         {links.map((l, i) => <a class:list={['btn', 'btn--sm', { 'btn--dark': i === 0 }]} href={l.url} target="_blank">{l.icon && <Icon name={l.icon} />}{l.label}<Arrow /></a>)}
         {post && <a class="btn btn--sm" href={postUrl(post)}><Icon name="pencil" />Blog</a>}
-        {page && <a class="btn btn--sm" href="#cite"><Icon name="cite" />Cite</a>}
+        <a class="btn btn--sm" href="#cite"><Icon name="cite" />Cite</a>
       </div>
     </section>
     {hero && (
