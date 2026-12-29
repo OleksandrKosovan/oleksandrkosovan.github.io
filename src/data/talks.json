@@ -1,5 +1,21 @@
 [
   {
+    "date": "December 12, 2026",
+    "title": "AI for Productivity: Less Routine, More Results",
+    "photo": {
+      "file": "ai-for-impact-2026.png",
+      "alt": "Oleksandr Kosovan on stage next to the title slide of the workshop at AI for Impact",
+      "position": "50% 50%"
+    },
+    "event": "AI for Impact, Ukrainian Social Economy Conference 2026, Lviv",
+    "links": [
+      {
+        "label": "Event Page",
+        "url": "https://conference.socialeconomy.org.ua/"
+      }
+    ]
+  },
+  {
     "date": "June 22-26, 2026",
     "title": "How to Use AI in Digital Humanities — and When It's Better Not To?",
     "photo": {
