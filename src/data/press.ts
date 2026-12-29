@@ -4,7 +4,9 @@ import happyMondayRunning from '../assets/press/happy-monday-running.png';
 import textyLogo from '../assets/press/texty-logo.png';
 import textyMap from '../assets/press/texty-ruwiki-map.jpg';
 import zbrucLogo from '../assets/press/zbruc-logo.png';
-import zbrucPanel from '../assets/press/zbruc-panel.jpg';
+import videoTexty from '../assets/press/video-texty-ruwiki.jpg';
+import videoWebinar from '../assets/press/video-wikimedia-webinar.jpg';
+import llmsPanel from '../assets/talks/national-llms-panel.png';
 import rwforkMap from '../assets/papers/rwfork-map.jpg';
 
 interface Article {
@@ -56,11 +58,11 @@ export const articles: Article[] = [
     title: 'National language model: does Ukraine need it?',
     text: 'More and more countries are building their own large language models. From Silicon Valley to Latin America, from France to Estonia, AI is becoming a strategic question, not only a technological one. But what do we actually mean by a national LLM? The article was prepared by Andrii Hrynykha.',
     logo: { src: zbrucLogo, alt: 'Zbruč', height: 40 },
-    image: { src: zbrucPanel, alt: 'Panel discussion at the Ukrainian Catholic University' },
+    image: { src: llmsPanel, alt: 'Panel discussion at the Ukrainian Catholic University', position: '50% 58%' },
   },
 ];
 
 export const videos = [
-  { title: 'Вебінар: як кремлівська пропаганда намагається клонувати Вікіпедію', lang: 'uk', url: 'https://www.youtube.com/watch?v=XdkvOcduumU' },
-  { title: 'Russians are deleting war from online encyclopedia. Textual Research', lang: 'en', url: 'https://www.youtube.com/watch?v=7gC6HuRV0LI' },
+  { title: 'Вебінар: як кремлівська пропаганда намагається клонувати Вікіпедію', lang: 'uk', url: 'https://www.youtube.com/watch?v=XdkvOcduumU', cover: videoWebinar },
+  { title: 'Russians are deleting war from online encyclopedia. Textual Research', lang: 'en', url: 'https://www.youtube.com/watch?v=7gC6HuRV0LI', cover: videoTexty },
 ];
