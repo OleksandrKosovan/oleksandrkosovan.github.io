@@ -16,6 +16,8 @@ const { paper } = Astro.props as { paper: Paper };
 const page: PaperPage | undefined = paperPages[paper.key];
 const extra = paperExtras[paper.key];
 const hero = page?.hero ?? extra?.hero;
+/** Link previews are cropped to 1.91:1, so only images close to that shape are used there */
+const heroRatio = hero ? hero.src.width / hero.src.height : 0;
 const f = paper.fields;
 const icon = (label: string): PaperLinkIcon | undefined =>
   /^(paper|full text)/i.test(label) ? 'paper' : /^arxiv/i.test(label) ? 'arxiv' : /^poster/i.test(label) ? 'poster' : /^code/i.test(label) ? 'code' : /^dataset/i.test(label) ? 'dataset' : undefined;
@@ -56,7 +58,7 @@ const article = {
   ...(f.doi && { identifier: `https://doi.org/${f.doi}`, sameAs: `https://doi.org/${f.doi}` }),
 };
 ---
-<Base title={`${paper.title} – ${site.name}`} description={description} keywords={page?.keywords} image={hero && hero.src.width / hero.src.height > 1.7 ? hero.src : undefined} type="article" jsonLd={[article]}>
+<Base title={`${paper.title} – ${site.name}`} description={description} keywords={page?.keywords} image={heroRatio > 1.7 && heroRatio < 2.1 ? hero?.src : undefined} type="article" jsonLd={[article]}>
   <Fragment slot="head">
     {citation.filter(([, v]) => v).map(([name, content]) => <meta name={name} content={content} />)}
     <link rel="alternate" type="text/markdown" href={`${paper.page}index.md`} />

@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import geoddMap from '../assets/papers/geodd-map.jpg';
 import geoddCertificate from '../assets/papers/geodd-kaggle-certificate.png';
+import waiterFpvSequences from '../assets/papers/waiterfpv-sequences.png';
 import hiddenPersuasionSketch from '../assets/papers/hiddenpersuasion-sketch.png';
 import salesRidgeline from '../assets/papers/salesforecasting-ridgeline.png';
 import rwforkMap from '../assets/papers/rwfork-map.jpg';
@@ -26,6 +27,11 @@ export interface PaperPage {
 /** Additions to a paper page made from papers.bib (abstract, links, BibTeX), keyed the same way. */
 export const paperExtras: Record<string, { hero?: PaperPage['hero']; links: { label: string; url: string }[]; section?: { title: string; text: string; image: { src: ImageMetadata; alt: string } } }> = {
   waiterfpv: {
+    hero: {
+      src: waiterFpvSequences,
+      alt: 'Grid of video frames t1 to t5 in three rows, thermal, small object and daylight, with a drone standing on a road marked by a green box and enlarged in the corner',
+      caption: 'Representative Z-FPV-v1 sequences. Thermal low-light, small-object waiter-FPV, and daylight conditions are shown from top to bottom. Frames t₁–t₅ are sampled at one-second intervals. Best viewed zoomed in.',
+    },
     links: [{ label: 'Dataset', url: 'https://huggingface.co/datasets/ucu-autonomous-ugv/Z-FPV-v1' }],
   },
   hiddenpersuasion: {
