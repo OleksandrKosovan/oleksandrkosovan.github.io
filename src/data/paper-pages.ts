@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import geoddMap from '../assets/papers/geodd-map.jpg';
 import geoddCertificate from '../assets/papers/geodd-kaggle-certificate.png';
+import hiddenPersuasionSketch from '../assets/papers/hiddenpersuasion-sketch.png';
 import salesRidgeline from '../assets/papers/salesforecasting-ridgeline.png';
 import rwforkMap from '../assets/papers/rwfork-map.jpg';
 import rwforkHeatmaps from '../assets/papers/rwfork-heatmaps.jpg';
@@ -25,6 +26,17 @@ export interface PaperPage {
 
 /** Additions to a paper page made from papers.bib (abstract, links, BibTeX), keyed the same way. */
 export const paperExtras: Record<string, { hero: PaperPage['hero']; links: { label: string; url: string }[]; section?: { title: string; text: string; image: { src: ImageMetadata; alt: string } } }> = {
+  hiddenpersuasion: {
+    hero: {
+      src: hiddenPersuasionSketch,
+      alt: 'A Ukrainian Telegram message goes to two tasks: classification, with the labels loaded language, euphoria and cliche, and span detection, with the manipulative phrases highlighted',
+      caption: 'Sketch of manipulation techniques classification and span detection problems',
+    },
+    links: [
+      { label: 'Code', url: 'https://github.com/akhynkokateryna/manipulative-narrative-detection' },
+      { label: 'Shared Task', url: 'https://github.com/unlp-workshop/unlp-2025-shared-task' },
+    ],
+  },
   salesforecasting: {
     hero: {
       src: salesRidgeline,
