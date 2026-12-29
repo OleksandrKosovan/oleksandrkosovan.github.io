@@ -122,27 +122,7 @@
     ]
   },
   {
-    "date": "March 25, 2025",
-    "title": "Moderator of panel discussion on National LLMs for Data Science Masters",
-    "photo": {
-      "file": "national-llms-panel.png",
-      "alt": "Oleksandr Kosovan, on the left, moderating a panel of three speakers in front of a slide about a national LLM",
-      "position": "25% 50%"
-    },
-    "event": "Faculty of Applied Sciences, UCU",
-    "links": [
-      {
-        "label": "Media material",
-        "url": "https://zbruc.eu/node/121707"
-      },
-      {
-        "label": "Research",
-        "url": "https://er.ucu.edu.ua/items/fa859d3c-edce-4e83-98d6-fff618751a8b"
-      }
-    ]
-  },
-  {
-    "date": "March, 2025",
+    "date": "March 24, 2025",
     "title": "Panel discussion: \"University and AI: challenge, opportunity or necessity?\"",
     "photo": {
       "file": "university-and-ai-panel.jpg",
@@ -158,6 +138,26 @@
       {
         "label": "Recording",
         "url": "https://youtu.be/qdfa4j0RbVI"
+      }
+    ]
+  },
+  {
+    "date": "March 20, 2025",
+    "title": "Moderator of panel discussion on National LLMs for Data Science Masters",
+    "photo": {
+      "file": "national-llms-panel.png",
+      "alt": "Oleksandr Kosovan, on the left, moderating a panel of three speakers in front of a slide about a national LLM",
+      "position": "25% 50%"
+    },
+    "event": "Faculty of Applied Sciences, UCU",
+    "links": [
+      {
+        "label": "Media material",
+        "url": "https://zbruc.eu/node/121707"
+      },
+      {
+        "label": "Research",
+        "url": "https://er.ucu.edu.ua/items/fa859d3c-edce-4e83-98d6-fff618751a8b"
       }
     ]
   },
