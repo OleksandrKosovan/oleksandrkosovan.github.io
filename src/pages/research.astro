@@ -20,7 +20,7 @@ const posts = await getPosts();
   keywords={['publications', 'research papers']}
 >
   <main class="page">
-    <div class="page-head"><h1 class="page-title">Research</h1></div>
+    <div class="page-head page-head--lead"><h1 class="page-title">Research</h1></div>
     <section id="publications" class="ruled">
       {papers.map((p) => {
         const [big, small] = (p.fields.x_badge ?? '').split(/\s*\|\s*/);
@@ -45,7 +45,8 @@ const posts = await getPosts();
 </Base>
 
 <style>
-  #publications { margin-top: 80px; }
+  #publications { border-top: 0; }
+  article:first-child { padding-top: 0; border-top: 0; }
   article { display: flex; flex-wrap: wrap; gap: 24px; }
   .thumb { flex: 0 0 112px; width: 112px; height: 140px; border-radius: 10px; overflow: hidden; background: #e8eaed; }
   .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
@@ -57,7 +58,6 @@ const posts = await getPosts();
   .citation { margin-bottom: 12px; color: var(--text-2); }
   .dot { color: var(--line-strong); }
   @media (max-width: 760px) {
-    #publications { margin-top: 0; }
     article { flex-wrap: nowrap; gap: 16px; }
     .thumb { flex-basis: 80px; width: 80px; height: 100px; }
     .body { flex: 1 1 0; overflow-wrap: anywhere; }
