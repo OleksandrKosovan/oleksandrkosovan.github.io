@@ -113,6 +113,11 @@
   {
     "date": "May 5-11, 2025",
     "title": "Introduction to AI agents",
+    "photo": {
+      "file": "introduction-to-ai-agents.jpg",
+      "alt": "Oleksandr Kosovan giving a lecture, wearing a lecturer badge",
+      "position": "60% 50%"
+    },
     "event": "APPS.UCU Generative AI Weekend 2025",
     "links": [
       {
