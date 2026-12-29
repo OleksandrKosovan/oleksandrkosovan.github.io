@@ -44,7 +44,7 @@ export const mentoring: { year: string; students: { name: string; level: string;
         level: 'Undergraduate',
         badge: "Bachelor's Thesis & Co-Author",
         work: [
-          'Supervisor, guiding research design and execution.',
+          'Supervisor, guiding research design and execution. Thesis: <em>"Reinforcement Learning with Autonomous Feedback for Computer Use Agents"</em> <a href="https://er.ucu.edu.ua/items/a0e69dcc-1850-451a-b225-e797863eec05" target="_blank" aria-label="Thesis">↗</a>',
           'Co-author of workshop paper AAAI 2026 Workshop on Trust and Control in Agentic AI (TrustAgent). Paper: <em>"Are We Done Yet?": A Vision-Based Judge for Autonomous Task Completion of Computer Use Agents"</em> <a href="https://arxiv.org/abs/2511.20067" target="_blank">arxiv↗</a> <a href="/pdf/poster-aaai.pdf" target="_blank">poster↗</a> <a href="https://trustagenticai.github.io/AAAI2026/paper.html" target="_blank">TrustAgent↗</a>',
           'Co-author of workshop paper (GLOW @ IJCAI-ECAI 2026). Paper: <em>"Reinforcement Learning for Computer-Use Agents with Autonomous Evaluation"</em> <a href="https://arxiv.org/abs/2606.24515" target="_blank">arxiv↗</a> <a href="https://glow-ijcai-2026.github.io/glow-ijcai-2026/" target="_blank">GLOW↗</a>',
         ],
