@@ -16,6 +16,26 @@
     ]
   },
   {
+    "date": "September 19, 2026",
+    "title": "Agentic AI Days",
+    "photo": {
+      "file": "agentic-ai-days-2026.jpg",
+      "alt": "Oleksandr Kosovan speaking into a microphone at a lectern with one hand raised",
+      "position": "50% 50%"
+    },
+    "event": "Ukrainian Catholic University, Lviv",
+    "links": [
+      {
+        "label": "Slides",
+        "url": "https://er.ucu.edu.ua/items/606cbd5e-dcfc-4f92-a8d7-e1c2a6a6330d"
+      },
+      {
+        "label": "Event Page",
+        "url": "https://apps.ucu.edu.ua/en/schools/agentic-ai-days/"
+      }
+    ]
+  },
+  {
     "date": "June 22-26, 2026",
     "title": "How to Use AI in Digital Humanities — and When It's Better Not To?",
     "photo": {
