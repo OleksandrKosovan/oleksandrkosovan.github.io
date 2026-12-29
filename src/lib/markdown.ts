@@ -15,8 +15,6 @@ export function paperMarkdown(p: Paper, level = 1) {
   if (p.fields.x_abstract) out.push(`${h}# Abstract`, plain(p.fields.x_abstract));
   if (page)
     out.push(
-      `${h}# Summary`,
-      ...page.summary,
       `${h}# Key findings`,
       page.findings.map((f) => `- ${f.value} ${f.text}`).join('\n'),
       `${h}# Method`,

@@ -50,7 +50,7 @@ const article = {
   author: paper.authors.map((name) => (name === site.name ? { '@id': `${site.url}/#person`, '@type': 'Person', name } : { '@type': 'Person', name })),
   datePublished: paper.year,
   ...(inVenue && { isPartOf: { '@type': f.journal ? 'Periodical' : 'Book', name: paper.venue } }),
-  abstract: page?.summary.join(' ') ?? abstract,
+  abstract,
   keywords: page?.keywords.join(', '),
   url: absolute(paper.page),
   ...(f.doi && { identifier: `https://doi.org/${f.doi}`, sameAs: `https://doi.org/${f.doi}` }),
@@ -80,11 +80,13 @@ const article = {
         <figcaption>{hero.caption}</figcaption>
       </figure>
     )}
-    {page ? (<>
+    {abstract && (
       <section class="split">
-        <h2>Summary</h2>
-        <div class="prose">{page.summary.map((t) => <p>{t}</p>)}</div>
+        <h2>Abstract</h2>
+        <div class="prose"><p>{abstract}</p></div>
       </section>
+    )}
+    {page && (<>
       <section>
         <h2>Key findings</h2>
         <div class="findings">{page.findings.map((x) => <div><div class="value">{x.value}</div><div class="label">{x.text}</div></div>)}</div>
@@ -104,12 +106,7 @@ const article = {
           {page.coverage.map((c) => <div><h3>{c.title}</h3><div class="note">{c.note} · <a href={c.link.url} target="_blank">{c.link.label}<Arrow /></a></div></div>)}
         </div>
       </section>
-    </>) : abstract && (
-      <section class="split">
-        <h2>Abstract</h2>
-        <div class="prose"><p>{abstract}</p></div>
-      </section>
-    )}
+    </>)}
     {extra?.section && (
       <section class="split">
         <h2>{extra.section.title}</h2>

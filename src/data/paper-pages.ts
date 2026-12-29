@@ -15,7 +15,6 @@ export interface PaperPage {
   keywords: string[];
   links: { label: string; url: string; icon: PaperLinkIcon }[];
   hero: { src: ImageMetadata; alt: string; caption: string };
-  summary: string[];
   findings: { value: string; text: string }[];
   method: { title: string; text: string }[];
   figure?: { src: ImageMetadata; alt: string; caption: string };
@@ -83,10 +82,6 @@ export const paperPages: Record<string, PaperPage> = {
       alt: 'Map of geotagged articles changed in the Russian Wikipedia fork, concentrated in occupied regions of Ukraine',
       caption: 'Locations of geotagged articles that the fork changed. Most cluster in the occupied territories of Ukraine.',
     },
-    summary: [
-      'Ruwiki is a fork of Russian Wikipedia built on the same MediaWiki software. It copied the original content and then edited it to comply with Russian law. We compare more than 1.9 million articles in the original and the fork, using metadata, geographic, temporal, category and text features.',
-      'We propose a method to characterize the main changes, classify the main topics of knowledge manipulation in the fork, and estimate how much content each topic covers. The same approach can be applied to other Wikipedia forks and similar collaborative projects.',
-    ],
     findings: [
       { value: '1.9M+', text: 'articles compared between Russian Wikipedia and the fork' },
       { value: '14.2%', text: 'of all page views go to the 1.75% of articles the fork changed' },
