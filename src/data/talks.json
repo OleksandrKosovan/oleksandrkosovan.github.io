@@ -96,6 +96,11 @@
   {
     "date": "August 17-22, 2025",
     "title": "Introduction to Machine Learning in Agro",
+    "photo": {
+      "file": "machine-learning-in-agro.jpg",
+      "alt": "Oleksandr Kosovan speaking into a microphone at a lectern next to a large screen",
+      "position": "50% 50%"
+    },
     "event": "Lviv Data Science Summer School 2025",
     "links": [
       {
