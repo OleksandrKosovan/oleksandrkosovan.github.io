@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import geoddMap from '../assets/papers/geodd-map.jpg';
 import geoddCertificate from '../assets/papers/geodd-kaggle-certificate.png';
+import salesRidgeline from '../assets/papers/salesforecasting-ridgeline.png';
 import rwforkMap from '../assets/papers/rwfork-map.jpg';
 import rwforkHeatmaps from '../assets/papers/rwfork-heatmaps.jpg';
 
@@ -23,7 +24,18 @@ export interface PaperPage {
 }
 
 /** Additions to a paper page made from papers.bib (abstract, links, BibTeX), keyed the same way. */
-export const paperExtras: Record<string, { hero: PaperPage['hero']; links: { label: string; url: string }[]; section: { title: string; text: string; image: { src: ImageMetadata; alt: string } } }> = {
+export const paperExtras: Record<string, { hero: PaperPage['hero']; links: { label: string; url: string }[]; section?: { title: string; text: string; image: { src: ImageMetadata; alt: string } } }> = {
+  salesforecasting: {
+    hero: {
+      src: salesRidgeline,
+      alt: 'Ridgeline plot of MAPE distributions on the M5 dataset for 19 forecasting models, from AutoRegressive at the top to ARCH(1) at the bottom',
+      caption: 'Ridgeline plot for MAPE (M5 dataset)',
+    },
+    links: [
+      { label: 'Full Text', url: 'https://github.com/OleksandrKosovan/complex-sales-forecasting/blob/main/files/preprint-complex-sales-forecasting.pdf' },
+      { label: 'Code', url: 'https://github.com/OleksandrKosovan/complex-sales-forecasting' },
+    ],
+  },
   geodd: {
     hero: { src: geoddMap, alt: 'Dark world map with points of interest, densest in Europe, the United States, Turkey, Japan and Southeast Asia', caption: 'Distribution of points across the globe' },
     links: [

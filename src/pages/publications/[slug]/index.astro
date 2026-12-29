@@ -18,7 +18,7 @@ const extra = paperExtras[paper.key];
 const hero = page?.hero ?? extra?.hero;
 const f = paper.fields;
 const icon = (label: string): PaperLinkIcon | undefined =>
-  /^(paper|full text)/i.test(label) ? 'paper' : /^arxiv/i.test(label) ? 'arxiv' : /^poster/i.test(label) ? 'poster' : undefined;
+  /^(paper|full text)/i.test(label) ? 'paper' : /^arxiv/i.test(label) ? 'arxiv' : /^poster/i.test(label) ? 'poster' : /^code/i.test(label) ? 'code' : undefined;
 const links: { label: string; url: string; icon?: PaperLinkIcon }[] = 
   page?.links ?? [...paper.links, ...(extra?.links ?? [])].map((l) => ({ ...l, icon: icon(l.label) }));
 const inVenue = Boolean(f.journal ?? f.booktitle);
@@ -56,7 +56,7 @@ const article = {
   ...(f.doi && { identifier: `https://doi.org/${f.doi}`, sameAs: `https://doi.org/${f.doi}` }),
 };
 ---
-<Base title={`${paper.title} – ${site.name}`} description={description} keywords={page?.keywords} image={hero?.src} type="article" jsonLd={[article]}>
+<Base title={`${paper.title} – ${site.name}`} description={description} keywords={page?.keywords} image={hero && hero.src.width >= 1200 ? hero.src : undefined} type="article" jsonLd={[article]}>
   <Fragment slot="head">
     {citation.filter(([, v]) => v).map(([name, content]) => <meta name={name} content={content} />)}
     <link rel="alternate" type="text/markdown" href={`${paper.page}index.md`} />
@@ -76,7 +76,7 @@ const article = {
     </section>
     {hero && (
       <figure class="cover">
-        <Image src={hero.src} alt={hero.alt} widths={[600, 1128, 1800]} sizes="(max-width: 1224px) 100vw, 1128px" loading="eager" fetchpriority="high" />
+        <Image src={hero.src} alt={hero.alt} style={`max-width: ${hero.src.width}px`} widths={[600, 1128, 1800]} sizes="(max-width: 1224px) 100vw, 1128px" loading="eager" fetchpriority="high" />
         <figcaption>{hero.caption}</figcaption>
       </figure>
     )}
@@ -110,7 +110,7 @@ const article = {
         <div class="prose"><p>{abstract}</p></div>
       </section>
     )}
-    {extra && (
+    {extra?.section && (
       <section class="split">
         <h2>{extra.section.title}</h2>
         <div class="prose">
@@ -135,7 +135,7 @@ const article = {
   .authors .me { font-weight: 560; }
   .proceedings { margin-bottom: 32px; color: var(--text-3); }
   .cover { margin-bottom: 56px; }
-  .cover img { display: block; width: 100%; height: auto; border-radius: 16px; background: #e8eaed; }
+  .cover img { display: block; width: 100%; height: auto; margin: 0 auto; border-radius: 16px; background: #e8eaed; }
   figcaption { margin-top: 14px; font-size: 15px; line-height: 1.55; color: var(--text-3); text-align: center; }
   section:not(.hero) { padding: 56px 0; border-top: 1px solid var(--line); }
   h2 { margin-bottom: 20px; font-size: 32px; line-height: 1.2; }

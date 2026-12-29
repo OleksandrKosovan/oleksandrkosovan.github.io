@@ -24,7 +24,7 @@ export function paperMarkdown(p: Paper, level = 1) {
       `${h}# Talks & coverage`,
       page.coverage.map((c) => `- ${c.title}. ${c.note}. [${c.link.label}](${c.link.url})`).join('\n'),
     );
-  if (extra) out.push(`${h}# ${extra.section.title}`, extra.section.text);
+  if (extra?.section) out.push(`${h}# ${extra.section.title}`, extra.section.text);
   out.push(`${h}# How to cite`, plain(page?.citation ?? p.fields.x_citation));
   if (p.bibtex) out.push('```bibtex\n' + p.bibtex + '\n```');
   return out.join('\n\n') + '\n';
