@@ -81,6 +81,11 @@
   {
     "date": "September 3, 2025",
     "title": "AI Responsibility: Tools for Resistance to Technology",
+    "photo": {
+      "file": "ai-responsibility.jpg",
+      "alt": "Oleksandr Kosovan speaking into a microphone while sitting on the grass in front of a building",
+      "position": "50% 50%"
+    },
     "event": "UCU's Days",
     "links": [
       {
