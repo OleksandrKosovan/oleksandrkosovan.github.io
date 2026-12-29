@@ -37,7 +37,7 @@ export const mentoring: { year: string; students: { name: string; level: string;
         name: 'Anastasiia Martsinkovska',
         level: 'Undergraduate',
         badge: "Bachelor's Thesis",
-        work: ['Supervisor, guiding research design and execution. Co-supervised with Mykola Trokhymovych. Thesis: <em>"Towards Iterative Readability-Controlled Text Simplification"</em> <a href="https://er.ucu.edu.ua/items/879e46fd-03db-4942-a83c-4fd45f388a0c" target="_blank" aria-label="Thesis">↗</a>'],
+        work: ['Supervisor, guiding research design and execution. Co-supervised with <a href="https://www.trokhymovych.com/" target="_blank">Mykola Trokhymovych↗</a>. Thesis: <em>"Towards Iterative Readability-Controlled Text Simplification"</em> <a href="https://er.ucu.edu.ua/items/879e46fd-03db-4942-a83c-4fd45f388a0c" target="_blank" aria-label="Thesis">↗</a>'],
       },
       {
         name: 'Marta Sumyk',
