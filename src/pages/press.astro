@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Arrow from '../components/Arrow.astro';
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
+import kaggleMedal from '../assets/press/kaggle-silver-medal.png';
 import ucuLogo from '../assets/press/ucu-monogram.png';
 import { articles, videos } from '../data/press';
 ---
@@ -24,6 +25,10 @@ import { articles, videos } from '../data/press';
           <li>
             <div class="logo"><Image src={ucuLogo} alt="Ukrainian Catholic University" height={144} /></div>
             <div class="award"><strong>Teaching Scholarship</strong>Awarded by Taras Kytsmey, President of SoftServe, UCU Senator. Teaching scholarship for faculty scholarly development and the implementation of socially important projects. <a href="https://ucu.edu.ua/news/v-uku-vruchyly-vykladatski-stypendiyi-dlya-naukovogo-rozvytku-vykladachiv-ta-realizatsiyi-suspilno-vazhlyvyh-proyektiv/" target="_blank">Event Page<Arrow /></a> | <a href="https://www.softserveinc.com/en-us" target="_blank">SoftServe<Arrow /></a></div>
+          </li>
+          <li>
+            <div class="logo"><Image class="medal" src={kaggleMedal} alt="Kaggle silver medalist badge" height={144} /></div>
+            <div class="award"><strong>Silver Medal — Kaggle, Foursquare&nbsp;- Location Matching</strong>Placed 37th of 1079 teams, July 8, 2022. <a href="https://www.kaggle.com/competitions/foursquare-location-matching" target="_blank">Competition<Arrow /></a></div>
           </li>
         </ul>
       </section>
@@ -78,6 +83,7 @@ import { articles, videos } from '../data/press';
   .awards li + li { border-top: 1px solid var(--line); }
   .logo { flex: 0 0 72px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
   .logo img { display: block; max-width: 60px; height: auto; max-height: 60px; }
+  .logo .medal { max-width: 80%; border-radius: 50%; }
   .award { flex: 1; min-width: 0; }
   strong { display: block; margin-bottom: 6px; font-weight: 600; color: var(--text); }
   .articles { display: flex; flex-direction: column; gap: 56px; margin-top: 32px; }

@@ -15,11 +15,12 @@ export const getStaticPaths = () =>
 const { paper } = Astro.props as { paper: Paper };
 const page: PaperPage | undefined = paperPages[paper.key];
 const extra = paperExtras[paper.key];
+const hero = page?.hero ?? extra?.hero;
 const f = paper.fields;
 const icon = (label: string): PaperLinkIcon | undefined =>
-  /^full text/i.test(label) ? 'paper' : /^arxiv/i.test(label) ? 'arxiv' : /^poster/i.test(label) ? 'poster' : undefined;
+  /^(paper|full text)/i.test(label) ? 'paper' : /^arxiv/i.test(label) ? 'arxiv' : /^poster/i.test(label) ? 'poster' : undefined;
 const links: { label: string; url: string; icon?: PaperLinkIcon }[] = 
-  page?.links ?? [...paper.links, ...(extra?.links ?? [])].map((l) => ({ url: l.url, label: l.label.replace(/^full text \|.*/i, 'Paper'), icon: icon(l.label) }));
+  page?.links ?? [...paper.links, ...(extra?.links ?? [])].map((l) => ({ ...l, icon: icon(l.label) }));
 const inVenue = Boolean(f.journal ?? f.booktitle);
 const abstract = f.x_abstract && plain(f.x_abstract);
 const description = page?.description ?? `${paper.authors.join(', ')}. ${paper.venue}, ${paper.year}. Abstract, links and BibTeX.`;
@@ -55,7 +56,7 @@ const article = {
   ...(f.doi && { identifier: `https://doi.org/${f.doi}`, sameAs: `https://doi.org/${f.doi}` }),
 };
 ---
-<Base title={`${paper.title} – ${site.name}`} description={description} keywords={page?.keywords} image={page?.hero.src} type="article" jsonLd={[article]}>
+<Base title={`${paper.title} – ${site.name}`} description={description} keywords={page?.keywords} image={hero?.src} type="article" jsonLd={[article]}>
   <Fragment slot="head">
     {citation.filter(([, v]) => v).map(([name, content]) => <meta name={name} content={content} />)}
     <link rel="alternate" type="text/markdown" href={`${paper.page}index.md`} />
@@ -73,11 +74,13 @@ const article = {
         {page && <a class="btn btn--sm" href="#cite"><Icon name="cite" />Cite</a>}
       </div>
     </section>
-    {page ? (<>
+    {hero && (
       <figure class="cover">
-        <Image src={page.hero.src} alt={page.hero.alt} widths={[600, 1128, 1800]} sizes="(max-width: 1224px) 100vw, 1128px" loading="eager" fetchpriority="high" />
-        <figcaption>{page.hero.caption}</figcaption>
+        <Image src={hero.src} alt={hero.alt} widths={[600, 1128, 1800]} sizes="(max-width: 1224px) 100vw, 1128px" loading="eager" fetchpriority="high" />
+        <figcaption>{hero.caption}</figcaption>
       </figure>
+    )}
+    {page ? (<>
       <section class="split">
         <h2>Summary</h2>
         <div class="prose">{page.summary.map((t) => <p>{t}</p>)}</div>

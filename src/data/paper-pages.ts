@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import geoddMap from '../assets/papers/geodd-map.jpg';
 import geoddCertificate from '../assets/papers/geodd-kaggle-certificate.png';
 import rwforkMap from '../assets/papers/rwfork-map.jpg';
 import rwforkHeatmaps from '../assets/papers/rwfork-heatmaps.jpg';
@@ -22,8 +23,9 @@ export interface PaperPage {
 }
 
 /** Additions to a paper page made from papers.bib (abstract, links, BibTeX), keyed the same way. */
-export const paperExtras: Record<string, { links: { label: string; url: string }[]; section: { title: string; text: string; image: { src: ImageMetadata; alt: string } } }> = {
+export const paperExtras: Record<string, { hero: PaperPage['hero']; links: { label: string; url: string }[]; section: { title: string; text: string; image: { src: ImageMetadata; alt: string } } }> = {
   geodd: {
+    hero: { src: geoddMap, alt: 'Dark world map with points of interest, densest in Europe, the United States, Turkey, Japan and Southeast Asia', caption: 'Distribution of points across the globe' },
     links: [
       { label: 'Full Text', url: '/pdf/GeoDD.pdf' },
       { label: 'Kaggle Competition', url: 'https://www.kaggle.com/competitions/foursquare-location-matching' },
